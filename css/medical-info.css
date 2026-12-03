@@ -116,10 +116,14 @@
 .medinfo_btn_sub {display:inline-block;padding:11px 18px;background:#FFFFFF;color:#203B75;border:1px solid #203B75;border-radius:4px;font-size:14px;font-weight:600;text-decoration:none;}
 .medinfo_btn_sub:hover {background:#F2F5FA;}
 
-/* 10 전문칼럼 (추후 확장 예정) */
+.medinfo_mt20 {margin-top:20px;}
+
+/* 10 전문칼럼 및 언론·방송 */
 .medinfo_col_grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px;}
 .medinfo_col_card {padding:22px;background:#FFFFFF;border:1px dashed #CBD3E1;border-radius:6px;}
+.medinfo_col_card.is_published {border-style:solid;border-color:#CFD6E2;}
 .medinfo_col_tag {display:inline-block;margin-bottom:8px;padding:3px 9px;background:#EEF2F8;border-radius:3px;font-size:12px;font-weight:600;color:#203B75;}
+.medinfo_col_tag.is_accent {background:#203B75;color:#FFFFFF;}
 .medinfo_col_card h3 {margin:0 0 8px;font-size:17px;font-weight:700;color:#15191E;}
 .medinfo_col_card p {margin:0;font-size:14px;color:#555F6E;line-height:1.65;}
 

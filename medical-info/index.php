@@ -3,8 +3,8 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/lib/db_conn.php";
 include_once $_SERVER['DOCUMENT_ROOT'] . "/lib/common.php";
 
 $custom_page_title = "생생치과 진료정보 종합 안내 | 광주 상무지구 생생치과의원";
-$custom_meta_desc = "광주광역시 서구 상무지구 생생치과의원 진료정보 종합 안내. 통합치의학과 전문의 박현우 대표원장 직접 진료, 임플란트·치아교정·심미치료·자연치아 보존 및 플라젠 신경치료, 3D CT·i700 구강스캐너·감염관리 시스템, 진료시간 및 오시는 길 안내.";
-$custom_meta_keywords = "생생치과, 생생치과의원, 광주 상무지구 치과, 박현우 원장, 통합치의학과 전문의, 임플란트, 치아교정, 심미치료, 플라젠 신경치료, 자연치아 보존, i700 구강스캐너, 3D CT";
+$custom_meta_desc = "광주광역시 서구 상무지구 한자리 13년 생생치과의원 진료정보 종합 안내. 통합치의학과 전문의 박현우 대표원장 직접 진료, 임플란트·치아교정·심미치료·자연치아 보존 및 플라젠 신경치료, 3D CT·i700 구강스캐너·큐레이(Q-ray)·무통마취기, 치아보험 원-스톱 청구·일요일 진료 및 오시는 길 안내.";
+$custom_meta_keywords = "생생치과, 생생치과의원, 광주 상무지구 치과, 박현우 원장, 통합치의학과 전문의, 임플란트, 치아교정, 심미치료, 플라젠 신경치료, 큐레이 정밀진단, 무통마취기, 자연치아 보존, i700 구강스캐너, 3D CT, 일요일 진료, 치아보험 원스톱 청구";
 $custom_canonical_path = "/medical-info/index.php";
 $custom_og_type = "article";
 $custom_extra_css = array("/css/medical-info.css");
@@ -29,7 +29,15 @@ $faq_items = array(
     ),
     array(
         "q" => "평일·주말 진료시간과 점심시간, 휴진일은 어떻게 되나요?",
-        "a" => "평일(월~금)은 오전 9시부터 오후 6시까지, 토요일은 오전 9시부터 오후 1시까지, 일요일은 오전 10시부터 오후 1시까지 진료합니다. 점심시간은 오후 12시 30분부터 2시까지이며 공휴일은 휴진입니다."
+        "a" => "평일(월~금)은 오전 9시부터 오후 6시까지, 토요일은 오전 9시부터 오후 1시까지 진료합니다. 또한 평일에 치과 내원이 어려운 분들과 응급환자를 위해 일요일에도 오전 10시부터 오후 1시까지 진료를 운영하고 있으며, 점심시간은 오후 12시 30분부터 2시까지이고 공휴일은 휴진입니다."
+    ),
+    array(
+        "q" => "예약을 했는데도 대기 시간이 발생할 수 있나요?",
+        "a" => "치과 예약 제도는 예약 순서를 기준으로 진료를 진행하지만, 앞서 내원하신 환자분의 치료 내용과 시술 진행 경과에 따라 대기 시간이 변동되거나 길어질 수 있습니다."
+    ),
+    array(
+        "q" => "치아보험 청구 절차를 병원에서 도움받을 수 있나요?",
+        "a" => "네, 생생치과에서는 복잡하고 번거로운 치아보험 청구를 돕기 위해 '치아보험 원-스톱 청구 서비스'를 시행하고 있습니다. 내원 시 데스크에 문의하시면 안내를 받으실 수 있습니다."
     ),
     array(
         "q" => "자가용 방문 시 주차 지원이 가능한가요?",
@@ -183,8 +191,8 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                 <span class="medinfo_eyebrow">SAENGSAENG DENTAL CLINIC · MEDICAL INFORMATION</span>
                 <h1>생생치과 진료정보 종합 안내</h1>
                 <p class="medinfo_hero_lead">
-                    광주광역시 서구 상무지구에 위치한 생생치과의원의 의료진 자격, 주요 진료 분야, 디지털 진단 및 보조 장비,
-                    감염관리 절차, 내원 안내를 투명하고 정확하게 정리한 종합 의료정보 페이지입니다.
+                    광주광역시 서구 상무지구 한자리에서 13년간 진료해 온 생생치과의원의 의료진 자격, 주요 진료 분야,
+                    디지털 진단 및 보조 장비, 감염관리 절차, 내원 안내를 투명하고 정확하게 정리한 종합 의료정보 페이지입니다.
                 </p>
 
                 <div class="medinfo_facts">
@@ -221,7 +229,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                     <li><a href="#infection">07. 감염관리</a></li>
                     <li><a href="#faq">08. FAQ</a></li>
                     <li><a href="#location">09. 진료시간·위치</a></li>
-                    <li><a href="#columns">10. 전문칼럼</a></li>
+                    <li><a href="#columns">10. 칼럼·언론</a></li>
                 </ul>
             </div>
         </nav>
@@ -254,6 +262,8 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                         <dd>임플란트, 치아교정(전체·부분교정), 심미치료(치아성형·미백·잇몸성형), 자연치아 보존·신경치료·일반진료</dd>
                         <dt>진료 공간 특징</dt>
                         <dd>환자 심리를 고려한 미술작품 전시 진료 공간 운영</dd>
+                        <dt>편의·주말 진료</dt>
+                        <dd>치아보험 원-스톱 청구 서비스 지원 · 일요일 오전 진료(10:00~13:00) 운영</dd>
                     </dl>
 
                     <div class="medinfo_philo_box">
@@ -306,8 +316,25 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                             <li>스누콘 임플란트 임상자문의</li>
                             <li>메가젠 임플란트 임상자문의</li>
                             <li>오스템 임플란트 임상자문의</li>
-                            <li>SNUC abutment system 프로슈머</li>
-                            <li>물방울 laser 프로슈머</li>
+                            <li>SNUC ABUTMENT SYSTEM 프로슈머</li>
+                            <li>물방울 LASER 프로슈머</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="medinfo_two_col medinfo_mt20">
+                    <div class="medinfo_panel">
+                        <h3>전남대학교 치의학전문대학원 외래교수 활동</h3>
+                        <p>
+                            전남대학교 치의학전문대학원 외래교수(2023.09.01~2024.08.31, 2024.09.01~2025.08.31 위촉패 수여)로 임명되어
+                            치과의사와 치의학자 양성을 위한 교육·임상 교류를 이어가고 있습니다.
+                        </p>
+                    </div>
+                    <div class="medinfo_panel">
+                        <h3>언론 칼럼 기고 및 방송 출연</h3>
+                        <ul class="medinfo_bullet">
+                            <li><strong>아시아경제 칼럼 기고:</strong> 「[기고] 디지털기기 활용 임플란트 시술 어디까지 아시나요」 (2025.07.03 게재)</li>
+                            <li><strong>라디오 방송 출연:</strong> 광주 TVN 교통방송 ‘명사초청’ 프로그램 출연</li>
                         </ul>
                     </div>
                 </div>
@@ -351,13 +378,13 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                         <div>
                             <h3>치아교정</h3>
                             <p class="medinfo_card_desc">
-                                정밀 교정 진단을 통해 교합력과 얼굴 전체의 균형을 고려하며,
+                                치아 배열과 교합 상태, 얼굴 전체의 균형을 고려한 정밀 교정 진료를 진행하며
                                 전체교정과 앞니 부분교정 중 구강 구조에 적합한 장치를 선택합니다.
                             </p>
                             <ul class="medinfo_bullet">
-                                <li>전체교정: 메탈·세라믹·클리피씨</li>
-                                <li>부분교정: 투명교정·MTA 교정</li>
-                                <li>고정식·가철식 유지장치 사후관리</li>
+                                <li>메탈교정(튼튼한 보편 방식) · 세라믹교정(치아색 유사 심미 장치)</li>
+                                <li>클리피씨교정(마찰 감소 장치) · 투명교정(탈착식 심미·편의 장치)</li>
+                                <li>MTA 앞니 부분교정 및 고정식·가철식 유지장치 관리</li>
                             </ul>
                         </div>
                         <div class="medinfo_sublinks">
@@ -377,7 +404,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                             </p>
                             <ul class="medinfo_bullet">
                                 <li>치아성형: 라미네이트·올세라믹</li>
-                                <li>착색도에 따른 전문가 치아미백</li>
+                                <li>치아 색상·구강 상태 맞춤 우유빛 미백케어</li>
                                 <li>치은절제술 기반 잇몸성형</li>
                             </ul>
                         </div>
@@ -398,7 +425,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                             </p>
                             <ul class="medinfo_bullet">
                                 <li>플라젠(PLAZEN) 활용 신경치료</li>
-                                <li>단계별 충치(레진·인레이·크라운)</li>
+                                <li>큐레이(Q-ray) 정밀진단 및 단계별 충치 치료</li>
                                 <li>사랑니 발치 및 연 1회 보험 스케일링</li>
                             </ul>
                         </div>
@@ -467,8 +494,8 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                             <img src="/images/b02_bg02.jpg" alt="생생치과 3D CT 디지털 영상 진단 장비">
                         </div>
                         <div class="medinfo_equip_body">
-                            <h3>3D CT 정밀 진단 장비</h3>
-                            <p>치아, 잇몸뼈, 신경 위치와 인접 치아와의 각도·거리를 3차원 입체 영상으로 확인하는 영상 진단 장비입니다.</p>
+                            <h3>최첨단 3D 영상장비 (3D CT)</h3>
+                            <p>다양한 치료에 앞서 정확한 분석을 위해 치아와 잇몸, 턱뼈 상태, 신경 위치를 입체적으로 확인하는 3차원 영상 진단 장비입니다.</p>
                             <ul class="medinfo_bullet">
                                 <li>임플란트, 사랑니 발치, 치아교정 계획 수립에 활용</li>
                                 <li>신속한 촬영으로 환자의 검사 편의성 고려</li>
@@ -482,10 +509,10 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                         </div>
                         <div class="medinfo_equip_body">
                             <h3>무통마취 시스템 (NoPain)</h3>
-                            <p>마취액 주입 압력과 속도를 정밀하게 제어해 국소 부위에 소량씩 천천히 주입할 수 있는 마취 보조 장비입니다.</p>
+                            <p>임플란트 등 시술 시 마취액 주입 압력과 속도를 정밀하게 제어해 국소 부위에 소량씩 천천히 주입하는 마취 보조 장비입니다.</p>
                             <ul class="medinfo_bullet">
                                 <li>주사 시 급격한 압력 변화로 인한 통증 부담 완화 지원</li>
-                                <li>치과 공포가 있거나 소아 환자 시술 협조도 고려</li>
+                                <li>치과 공포가 있거나 편안한 마취가 필요한 환자 배려</li>
                             </ul>
                         </div>
                     </article>
@@ -496,13 +523,21 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                         </div>
                         <div class="medinfo_equip_body">
                             <h3>플라젠(PLAZEN) 3D RCT 시스템</h3>
-                            <p>근관 성형·세척·충전 등 표준 근관치료를 우선 시행하면서 근관 내부 위생 관리를 돕는 저온 플라즈마 보조 장비입니다.</p>
+                            <p>대학병원급 수준의 정밀한 신경치료를 위해 도입된 저온 플라즈마 장비로, 표준 근관치료를 우선 시행하며 근관 내부 위생 관리를 보조합니다.</p>
                             <ul class="medinfo_bullet">
                                 <li>복잡한 구조와 미세한 근관 치료 시 보조 활용</li>
-                                <li>진료 계획에 따라 내원 횟수 및 시술 부담 완화 지원</li>
+                                <li>진료 계획에 따라 내원 횟수 및 시술 통증 부담 완화 지원</li>
                             </ul>
                         </div>
                     </article>
+                </div>
+
+                <div class="medinfo_notice_bar medinfo_mt20">
+                    <h3>큐레이(Q-ray · Qraypen C) 최첨단 디지털 구강카메라 정밀진단</h3>
+                    <p>
+                        눈에 잘 보이지 않는 초기 충치와 치아 미세 균열, 기존 보철물 주변 상태까지 큐레이(Q-ray) 정밀진단 장비를 활용해
+                        보다 세밀하게 확인하고 정확한 진단과 보존적 치료 계획 수립에 도움을 드립니다.
+                    </p>
                 </div>
             </div>
         </section>
@@ -569,7 +604,8 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                         <h3>단계별 자연치아 보존 원칙</h3>
                         <p>
                             치아가 손상되었을 때 곧바로 발치하기보다 자연치아의 기능과 구조를 지키는 치료를 먼저 시행합니다.
-                            정기 스케일링을 통한 잇몸 관리를 기본으로, 손상 정도에 따라 충치치료(레진·인레이·크라운), 신경치료, 치경부 마모증 치료, 치아재식술을 단계적으로 고려합니다.
+                            큐레이(Q-ray) 디지털 구강카메라를 활용한 초기 충치 정밀 확인과 정기 스케일링을 통한 잇몸 관리를 기본으로,
+                            손상 정도에 따라 충치치료(레진·인레이·크라운), 신경치료, 치경부 마모증 치료, 치아재식술을 단계적으로 고려합니다.
                         </p>
                         <ul class="medinfo_bullet">
                             <li><strong>1단계:</strong> 치아 기능 회복을 위한 정밀 신경치료</li>
@@ -642,6 +678,31 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                         </li>
                     </ul>
                 </div>
+
+                <div class="medinfo_two_col medinfo_mt20">
+                    <div class="medinfo_panel">
+                        <h3>치아보험 원-스톱 청구 서비스</h3>
+                        <p>
+                            복잡하고 번거로운 치아보험 청구 절차를 환자분들이 편리하게 진행하실 수 있도록
+                            원-스톱 청구 안내 서비스를 시행하고 있습니다.
+                        </p>
+                        <ul class="medinfo_bullet">
+                            <li>치료 후 보험 청구에 필요한 절차 및 안내 데스크 문의 가능</li>
+                            <li>환자 편의를 고려한 원내 원-스톱 청구 지원</li>
+                        </ul>
+                    </div>
+                    <div class="medinfo_panel">
+                        <h3>예약 순서 및 대기시간 안내</h3>
+                        <p>
+                            치과 예약 제도는 정해진 예약 순서를 기준으로 진행되나,
+                            앞에 진료 중인 환자분의 치료 내용과 시술 진행에 따라 대기 시간이 길어지거나 변동될 수 있습니다.
+                        </p>
+                        <ul class="medinfo_bullet">
+                            <li>예약 순서 기준 진료 및 치료별 대기 변동 사전 안내</li>
+                            <li>충분한 설명과 안전한 진료를 위한 양해 부탁</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -694,7 +755,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                                 <th scope="row">토요일</th>
                                 <td>오전 09:00 ~ 오후 01:00</td>
                                 <th scope="row">일요일</th>
-                                <td>오전 10:00 ~ 오후 01:00 (공휴일 휴진)</td>
+                                <td>오전 10:00 ~ 오후 01:00 (평일 내원이 어려운 분·응급환자 진료 / 공휴일 휴진)</td>
                             </tr>
                             <tr>
                                 <th scope="row">병원 위치</th>
@@ -706,7 +767,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                             </tr>
                             <tr>
                                 <th scope="row">예약 · 상담</th>
-                                <td colspan="3">전화 <a href="tel:062-382-0275">062-382-0275</a> · 네이버 예약 · 카카오톡 1:1 상담 가능</td>
+                                <td colspan="3">전화 <a href="tel:062-382-0275">062-382-0275</a> · 네이버 예약 · 카카오톡 1:1 상담 (앞 환자 치료 내용에 따라 대기 변동 가능 · 치아보험 청구 데스크 문의)</td>
                             </tr>
                         </tbody>
                     </table>
@@ -720,33 +781,33 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
             </div>
         </section>
 
-        <!-- 10. 전문칼럼 영역 (추후 확장 예정) -->
+        <!-- 10. 전문칼럼 및 언론·방송 안내 -->
         <section id="columns" class="medinfo_sec medinfo_sec_alt">
             <div class="medinfo_inner">
                 <div class="medinfo_sec_head">
                     <div>
                         <span class="medinfo_sec_num">SECTION 10</span>
-                        <h2>전문칼럼 영역 (추후 확장 예정)</h2>
-                        <p class="medinfo_sec_sub">생생치과의 임상 기준과 환자분들이 궁금해하시는 구강질환 정보를 원장님 칼럼 형태로 순차 확장할 예정입니다.</p>
+                        <h2>전문칼럼 및 언론 · 방송 안내</h2>
+                        <p class="medinfo_sec_sub">박현우 대표원장의 언론 기고 칼럼과 방송 출연 기록이며, 구강질환 전문칼럼을 순차적으로 확장할 예정입니다.</p>
                     </div>
                     <a href="/board/event/list.php" class="medinfo_more_link">기존 구강건강정보 보기 →</a>
                 </div>
 
                 <div class="medinfo_col_grid">
-                    <article class="medinfo_col_card">
-                        <span class="medinfo_col_tag">게시 예정 · 보존/신경</span>
-                        <h3>자연치아 보존을 우선하는 기준과 신경치료 시기</h3>
-                        <p>법랑질·상아질·치수염 단계별 증상 차이와 근관치료 과정에서 고려해야 할 관리 기준을 다룰 예정입니다.</p>
+                    <article class="medinfo_col_card is_published">
+                        <span class="medinfo_col_tag is_accent">언론 기고 · 아시아경제 (2025.07.03)</span>
+                        <h3>[기고] 디지털기기 활용 임플란트 시술 어디까지 아시나요</h3>
+                        <p>박현우 광주 생생치과 대표원장이 아시아경제 기고를 통해 3D CT와 디지털 기기가 임플란트 진단부터 보철 완성까지 활용되는 임상 과정을 소개했습니다.</p>
+                    </article>
+                    <article class="medinfo_col_card is_published">
+                        <span class="medinfo_col_tag is_accent">방송 출연 · 광주 TVN 교통방송</span>
+                        <h3>광주 TVN 교통방송 ‘명사초청’ 프로그램 출연</h3>
+                        <p>박현우 대표원장이 광주 TVN 교통방송 ‘명사초청’ 프로그램에 출연해 지역민을 위한 구강 건강 관리와 치과 진료 이야기를 전했습니다.</p>
                     </article>
                     <article class="medinfo_col_card">
-                        <span class="medinfo_col_tag">게시 예정 · 임플란트</span>
-                        <h3>3D CT 정밀 진단과 수술 후 장기 유지관리의 중요성</h3>
-                        <p>임플란트 식립 전 골조직·신경 위치 확인과 맞춤형 보철 선택, 정기검진 주기에 대한 안내를 준비 중입니다.</p>
-                    </article>
-                    <article class="medinfo_col_card">
-                        <span class="medinfo_col_tag">게시 예정 · 교정/감염</span>
-                        <h3>전체교정과 앞니 부분교정 선택 기준 · 멸균 관리</h3>
-                        <p>구강 구조에 따른 교정 장치 비교, 교정 후 유지장치 관리 및 치과 기구 멸균 절차를 안내할 예정입니다.</p>
+                        <span class="medinfo_col_tag">게시 예정 · 보존·교정·감염</span>
+                        <h3>자연치아 보존·교정·감염관리 원장님 칼럼 확장 예정</h3>
+                        <p>신경치료 시기, 교정 장치 선택 기준, 멸균 관리 등 환자분들이 자주 궁금해하시는 치과 건강 정보를 순차 추가할 예정입니다.</p>
                     </article>
                 </div>
             </div>
