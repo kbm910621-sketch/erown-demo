@@ -197,6 +197,10 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                     </section>
                     <?php } ?>
 
+                    <blockquote class="medinfo_disclaimer">
+                        장비와 자료는 진단의 정확도를 높이기 위한 보조 도구이며, 이 글은 일반 정보 안내입니다. 개인 구강 상태에 대한 판단과 치료 방법은 내원 진료를 통해 결정되어야 합니다.
+                    </blockquote>
+
                     <?php if (!empty($col['related_links'])) { ?>
                     <aside class="medinfo_related_box" aria-label="관련 진료 안내">
                         <h2>관련 진료 페이지 및 안내</h2>
@@ -208,6 +212,16 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                         </div>
                     </aside>
                     <?php } ?>
+
+                    <aside class="medinfo_handoff_box" aria-label="예약 및 상담 안내">
+                        <p class="medinfo_handoff_head">진료 상담 및 내원 안내</p>
+                        <p class="medinfo_handoff_note">생생치과의원 · 광주광역시 서구 상무중앙로 7, 4층 401호 (상무역 4번 출구 인근) · 전화 062-382-0275</p>
+                        <div class="medinfo_cta_row">
+                            <a href="tel:062-382-0275" class="medinfo_btn_primary">전화 062-382-0275</a>
+                            <a href="https://naver.me/59v3NWES" target="_blank" rel="noopener noreferrer" class="medinfo_btn_sub">네이버 예약</a>
+                            <a href="http://pf.kakao.com/_sUMxfn" target="_blank" rel="noopener noreferrer" class="medinfo_btn_sub">카카오톡 상담</a>
+                        </div>
+                    </aside>
 
                     <nav class="medinfo_article_footer_nav" aria-label="진료 가이드 이동">
                         <a href="/medical-info/columns/index.php" class="medinfo_btn_sub">← 진료 가이드 목록으로</a>

@@ -168,6 +168,15 @@
 .medinfo_article_sub .medinfo_bullet {margin-top:10px;}
 .medinfo_related_box {margin-top:42px;padding:24px 26px;background:#F7F8FA;border:1px solid #E2E6EE;border-radius:6px;}
 .medinfo_related_box h2 {margin:0 0 12px;font-size:18px;font-weight:700;color:#15191E;}
+.medinfo_prose {max-width:860px;margin-top:40px;padding-top:34px;border-top:1px solid #DCE1EA;}
+.medinfo_prose h3 {margin:0 0 14px;font-size:23px;font-weight:700;color:#15191E;line-height:1.38;}
+.medinfo_prose h4 {margin:26px 0 10px;font-size:18px;font-weight:700;color:#203B75;line-height:1.42;}
+.medinfo_prose p {margin:0 0 12px;font-size:15px;color:#3D4552;line-height:1.8;}
+.medinfo_prose .medinfo_bullet {margin:8px 0 14px;}
+.medinfo_disclaimer {margin:24px 0 0;padding:16px 20px;background:#F7F8FA;border-left:3px solid #203B75;font-size:14px;color:#49525E;line-height:1.68;}
+.medinfo_handoff_box {margin-top:28px;padding:26px 28px;background:#F3F6FB;border:1px solid #D9E1EE;border-radius:6px;}
+.medinfo_handoff_head {margin:0 0 6px;font-size:18px;font-weight:700;color:#15191E;}
+.medinfo_handoff_note {margin:0 0 16px;font-size:14.5px;color:#49525E;}
 .medinfo_article_footer_nav {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:32px;padding-top:24px;border-top:1px solid #DCE1EA;}
 
 /* 퀵메뉴 여백 확보 (중형 화면 601px~1360px) */
