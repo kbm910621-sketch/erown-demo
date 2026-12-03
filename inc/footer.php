@@ -57,7 +57,7 @@
         </ul>
         <div class="address">
             <span class="item1">생생치과의원</span>
-            <span class="item2">광주 서구 상무중앙로 7 4층 401호   전화 : 062-382-0275</span>
+            <span class="item2">전남광주통합특별시 서구 상무중앙로 7 4층 401호   전화 : 062-382-0275</span>
         </div>
         <div class="copy">Copyright © 2025 생생치과 All rights reserved</div>
     </div>

@@ -157,7 +157,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                         <p class="medinfo_article_lead"><?php echo htmlspecialchars($col['summary'], ENT_QUOTES, 'UTF-8'); ?></p>
                         <div class="medinfo_article_meta">
                             <span>등록일: <time datetime="<?php echo htmlspecialchars($col['published_at'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($col['published_at'], ENT_QUOTES, 'UTF-8'); ?></time></span>
-                            <span>의료기관: 생생치과의원 (광주 서구 상무지구)</span>
+                            <span>의료기관: 생생치과의원 (상무역 4번 출구 인근)</span>
                         </div>
                     </div>
                 </div>
@@ -215,7 +215,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
 
                     <aside class="medinfo_handoff_box" aria-label="예약 및 상담 안내">
                         <p class="medinfo_handoff_head">진료 상담 및 내원 안내</p>
-                        <p class="medinfo_handoff_note">생생치과의원 · 광주광역시 서구 상무중앙로 7, 4층 401호 (상무역 4번 출구 인근) · 전화 062-382-0275</p>
+                        <p class="medinfo_handoff_note">생생치과의원 · 전남광주통합특별시 서구 상무중앙로 7, 4층 401호 (상무역 4번 출구 인근) · 전화 062-382-0275</p>
                         <div class="medinfo_cta_row">
                             <a href="tel:062-382-0275" class="medinfo_btn_primary">전화 062-382-0275</a>
                             <a href="https://naver.me/59v3NWES" target="_blank" rel="noopener noreferrer" class="medinfo_btn_sub">네이버 예약</a>

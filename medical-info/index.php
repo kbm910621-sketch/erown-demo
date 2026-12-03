@@ -5,9 +5,9 @@ require_once dirname(__FILE__) . "/columns/repository.php";
 
 $recent_columns = medinfo_get_published_columns('', 4);
 
-$custom_page_title = "생생치과 진료정보 종합 안내 | 광주 상무지구 생생치과의원";
-$custom_meta_desc = "광주광역시 서구 상무지구 한자리 13년 생생치과의원 진료정보 종합 안내. 보건복지부 인증 통합치의학과 전문의 박현우 대표원장 진료, 임플란트·치아교정·심미치료·자연치아 보존 및 플라젠 신경치료, 3D CT·i700 구강스캐너·큐레이(Q-ray)·압력 제어 마취 보조 장비, 치아보험 청구 안내·일요일 진료 및 오시는 길.";
-$custom_meta_keywords = "생생치과, 생생치과의원, 광주 상무지구 치과, 박현우 원장, 통합치의학과 전문의, 임플란트, 치아교정, 심미치료, 플라젠 신경치료, 큐레이 진단, 자연치아 보존, i700 구강스캐너, 3D CT, 일요일 진료, 치아보험 청구 안내";
+$custom_page_title = "생생치과 진료정보 종합 안내 | 상무지구 생생치과의원";
+$custom_meta_desc = "전남광주통합특별시 서구 상무지구 한자리 13년 생생치과의원 진료정보 종합 안내. 보건복지부 인증 통합치의학과 전문의 박현우 대표원장 진료, 임플란트·치아교정·심미치료·자연치아 보존 및 플라젠 신경치료, 3D CT·i700 구강스캐너·큐레이(Q-ray)·압력 제어 마취 보조 장비, 치아보험 청구 안내·일요일 진료 및 오시는 길.";
+$custom_meta_keywords = "생생치과, 생생치과의원, 상무지구 치과, 전남광주통합특별시 서구 치과, 박현우 원장, 통합치의학과 전문의, 임플란트, 치아교정, 심미치료, 플라젠 신경치료, 큐레이 진단, 자연치아 보존, i700 구강스캐너, 3D CT, 일요일 진료, 치아보험 청구 안내";
 $custom_canonical_path = "/medical-info/index.php";
 $custom_og_type = "article";
 $custom_extra_css = array("/css/medical-info.css");
@@ -28,7 +28,7 @@ $page_full_url = $schema_base_url . "/medical-info/index.php";
 $faq_items = array(
     array(
         "q" => "생생치과는 누가 상담과 진료를 진행하나요?",
-        "a" => "광주광역시 서구 상무지구에 위치한 생생치과의원은 보건복지부 인증 통합치의학과 전문의인 박현우 대표원장이 상담부터 진단, 치료 계획 수립 및 진료까지 직접 진행합니다."
+        "a" => "생생치과의원은 보건복지부 인증 통합치의학과 전문의인 박현우 대표원장이 상담부터 진단, 치료 계획 수립 및 진료까지 직접 진행합니다."
     ),
     array(
         "q" => "평일·주말 진료시간과 점심시간, 휴진일은 어떻게 되나요?",
@@ -44,7 +44,7 @@ $faq_items = array(
     ),
     array(
         "q" => "자가용 방문 시 위치와 주차 안내는 어떻게 되나요?",
-        "a" => "생생치과의원은 광주 지하철 상무역 4번 출구 인근 상무타워(상무중앙로 7) 4층 401호에 있습니다. 자가용 방문 시 건물 뒤편 지하 1·2층 주차장을 이용하실 수 있으며, 건물 주차장 만차 시에는 세정아울렛 주차장 이용 및 주차비 일부 지원이 가능합니다."
+        "a" => "생생치과의원은 전남광주통합특별시 서구 상무중앙로 7(상무역 4번 출구 인근 상무타워) 4층 401호에 있습니다. 자가용 방문 시 건물 뒤편 지하 1·2층 주차장을 이용하실 수 있으며, 건물 주차장 만차 시에는 세정아울렛 주차장 이용 및 주차비 일부 지원이 가능합니다."
     ),
     array(
         "q" => "손상된 치아는 바로 발치하나요, 자연치아 보존 치료를 먼저 고려하나요?",
@@ -93,7 +93,7 @@ $structured_data = array(
             "address" => array(
                 "@type" => "PostalAddress",
                 "addressCountry" => "KR",
-                "addressRegion" => "광주광역시",
+                "addressRegion" => "전남광주통합특별시",
                 "addressLocality" => "서구",
                 "streetAddress" => "상무중앙로 7, 4층 401호"
             ),
@@ -194,7 +194,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                 <span class="medinfo_eyebrow">SAENGSAENG DENTAL CLINIC · MEDICAL INFORMATION</span>
                 <h1>생생치과 진료정보 종합 안내</h1>
                 <p class="medinfo_hero_lead">
-                    광주광역시 서구 상무지구 한자리에서 13년간 진료해 온 생생치과의원의 의료진 자격, 주요 진료 분야,
+                    상무지구 한자리에서 13년간 진료해 온 생생치과의원의 의료진 자격, 주요 진료 분야,
                     디지털 진단 및 보조 장비, 감염관리 절차, 내원 안내를 투명하고 정확하게 정리한 종합 의료정보 페이지입니다.
                 </p>
 
@@ -209,7 +209,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                     </div>
                     <div class="medinfo_fact_item">
                         <span class="medinfo_fact_label">소재지</span>
-                        <span class="medinfo_fact_val">광주 서구 상무중앙로 7, 4층 401호</span>
+                        <span class="medinfo_fact_val">전남광주통합특별시 서구 상무중앙로 7, 4층 401호</span>
                     </div>
                     <div class="medinfo_fact_item">
                         <span class="medinfo_fact_label">예약 및 문의전화</span>
@@ -261,7 +261,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                         <dt>진료 연혁</dt>
                         <dd>상무지구 한자리에서 13년간 지속 진료 (정기검진·사후관리 지향)</dd>
                         <dt>주소</dt>
-                        <dd>광주광역시 서구 상무중앙로 7, 4층 401호 (상무역 4번 출구 인근 상무타워 4층)</dd>
+                        <dd>전남광주통합특별시 서구 상무중앙로 7, 4층 401호 (상무역 4번 출구 인근 상무타워 4층)</dd>
                         <dt>전화번호</dt>
                         <dd>062-382-0275</dd>
                         <dt>주요 진료분야</dt>
@@ -284,13 +284,13 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                 </div>
 
                 <div class="medinfo_prose">
-                    <h3>광주 상무지구 치과 내원 전, 무엇부터 확인해야 할까</h3>
+                    <h3>상무지구 치과 내원 전, 무엇부터 확인해야 할까</h3>
                     <p>
                         치과를 알아볼 때 가장 먼저 확인해야 할 점은 현재 본인의 구강 상태에서 어떤 진료가 필요한지 정리하고,
                         그 진료를 담당하는 의료진의 자격과 보유 진단 장비, 진료 절차를 살피는 것입니다.
                     </p>
                     <p>
-                        생생치과의원은 광주광역시 서구 상무지구(상무중앙로 7, 4층) 한자리에서 13년간 진료해 온 치과의원으로,
+                        생생치과의원은 전남광주통합특별시 서구 상무중앙로 7(상무타워 4층) 한자리에서 13년간 진료해 온 치과의원으로,
                         내원 전 확인하시면 도움이 되는 진료 기준과 준비 사항을 아래와 같이 정리했습니다.
                     </p>
 
@@ -812,7 +812,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                             </tr>
                             <tr>
                                 <th scope="row">병원 위치</th>
-                                <td colspan="3">광주광역시 서구 상무중앙로 7, 4층 401호 (지하철 상무역 4번 출구, 상무타워 스타벅스 건물 4층)</td>
+                                <td colspan="3">전남광주통합특별시 서구 상무중앙로 7, 4층 401호 (지하철 상무역 4번 출구, 상무타워 스타벅스 건물 4층)</td>
                             </tr>
                             <tr>
                                 <th scope="row">주차 안내</th>
