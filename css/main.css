@@ -25,11 +25,10 @@ font-weight:900; black
 #section_a .swiper-slide-active .slide_text p {animation:textUp 0.8s 0.3s ease forwards;}
 @keyframes textUp {0% {opacity:0;transform:translateY(20px);}100% {opacity:1;transform:translateY(0);}}
 
-/* 플라젠 슬라이드 (원형 스포트라이트 스튜디오 공간감 + 뉴트럴 그레이 에디토리얼 레이아웃) */
+/* 플라젠 슬라이드 (블루그레이 대형 원형 그래픽 + 뉴트럴 그레이 에디토리얼 레이아웃) */
 @keyframes plazenBenefitDown {0% {opacity:0;transform:translate3d(0,-15px,0);}100% {opacity:1;transform:translate3d(0,0,0);}}
 .plazen_fade_down {animation-name:plazenBenefitDown;}
-#section_a .slide_plazen {background-color:#E3E4E0;color:#15191E;position:relative;overflow:hidden;}
-#section_a .slide_plazen::before {content:"";position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(180deg,rgba(186,188,182,0) 0%,rgba(178,180,174,0.42) 18%,rgba(208,210,205,0.3) 48%,rgba(227,228,224,0) 100%);pointer-events:none;z-index:0;}
+#section_a .slide_plazen {background-color:#F2F2F0;color:#15191E;position:relative;overflow:hidden;}
 #section_a .slide_plazen .wow {animation-timing-function:cubic-bezier(0.22,1,0.36,1);}
 #section_a .slide_plazen .plazen_container {width:100%;max-width:1200px;height:100%;margin:0 auto;padding:48px 24px 68px;box-sizing:border-box;display:flex;align-items:center;position:relative;z-index:2;}
 #section_a .slide_plazen .plazen_layout {width:100%;display:grid;grid-template-columns:minmax(0,1fr) 390px;grid-template-rows:auto auto;grid-template-areas:"text visual" "features visual";column-gap:56px;row-gap:46px;align-items:center;}
@@ -41,12 +40,11 @@ font-weight:900; black
 #section_a .slide_plazen .plazen_head {margin:0 0 22px;font-size:clamp(24px,1.8vw,28px);font-weight:500;color:#232B35;letter-spacing:-0.025em;line-height:1.4;word-break:keep-all;}
 #section_a .slide_plazen .plazen_desc {margin:0;font-size:18px;font-weight:400;color:#4A5058;letter-spacing:-0.015em;line-height:1.88;word-break:keep-all;}
 
-/* 우측 플라젠 의료기기 PNG + 이중 원형 스포트라이트 + 배경 워터마크 + 바닥 접지 그림자 */
+/* 우측 플라젠 의료기기 PNG + 대형 블루그레이 원형 그래픽 + 배경 타이포그래피 + 접지 그림자 */
 #section_a .slide_plazen .plazen_visual {grid-area:visual;position:relative;display:flex;align-items:center;justify-content:center;align-self:center;}
-#section_a .slide_plazen .plazen_visual::before {content:"";position:absolute;top:46%;left:57%;transform:translate(-50%,-50%);width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.56) 0%,rgba(255,255,255,0.38) 50%,rgba(255,255,255,0.18) 65%,rgba(255,255,255,0) 71%);z-index:0;pointer-events:none;}
-#section_a .slide_plazen .plazen_spotlight {position:absolute;top:43%;left:60%;transform:translate(-50%,-50%);width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.98) 0%,rgba(255,255,255,0.78) 44%,rgba(255,255,255,0.34) 63%,rgba(255,255,255,0) 72%);z-index:0;pointer-events:none;}
-#section_a .slide_plazen .plazen_bg_typo {position:absolute;top:36%;left:56%;transform:translate(-50%,-50%);font-size:clamp(76px,6.4vw,96px);font-weight:700;color:rgba(21,25,30,0.044);letter-spacing:0.09em;line-height:1;white-space:nowrap;z-index:1;pointer-events:none;user-select:none;}
-#section_a .slide_plazen .plazen_visual::after {content:"";position:absolute;bottom:-8px;left:49%;transform:translateX(-50%);width:74%;height:24px;border-radius:50%;background:radial-gradient(ellipse at 52% 45%,rgba(21,25,30,0.32) 0%,rgba(21,25,30,0.14) 42%,rgba(21,25,30,0) 76%);filter:blur(4px);z-index:1;pointer-events:none;opacity:0;transition:opacity 1.0s ease 0.3s;}
+#section_a .slide_plazen .plazen_visual::before {content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:680px;height:680px;border-radius:50%;background-color:#DCE4EB;z-index:0;pointer-events:none;}
+#section_a .slide_plazen .plazen_bg_typo {position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);font-size:clamp(94px,8.2vw,122px);font-weight:700;color:rgba(21,25,30,0.055);letter-spacing:0.08em;line-height:1;white-space:nowrap;z-index:1;pointer-events:none;user-select:none;}
+#section_a .slide_plazen .plazen_visual::after {content:"";position:absolute;bottom:-8px;left:49%;transform:translateX(-50%);width:74%;height:22px;border-radius:50%;background:radial-gradient(ellipse at 52% 45%,rgba(21,25,30,0.28) 0%,rgba(21,25,30,0.12) 45%,rgba(21,25,30,0) 76%);z-index:1;pointer-events:none;opacity:0;transition:opacity 1.0s ease 0.3s;}
 #section_a .slide_plazen.is_plazen_active .plazen_visual::after {opacity:1;}
 #section_a .slide_plazen .plazen_device_img {position:relative;z-index:2;width:auto !important;max-width:100% !important;height:600px !important;max-height:640px !important;object-fit:contain;display:block;}
 
@@ -68,26 +66,23 @@ font-weight:900; black
 @media only screen and (max-width:1360px) {
 #section_a .slide_plazen .plazen_container {padding:44px 40px 64px;}
 #section_a .slide_plazen .plazen_layout {grid-template-columns:minmax(0,1fr) 340px;column-gap:40px;row-gap:44px;}
-#section_a .slide_plazen .plazen_visual::before {width:600px;height:600px;}
-#section_a .slide_plazen .plazen_spotlight {width:390px;height:390px;}
-#section_a .slide_plazen .plazen_bg_typo {font-size:82px;letter-spacing:0.08em;}
+#section_a .slide_plazen .plazen_visual::before {width:650px;height:650px;}
+#section_a .slide_plazen .plazen_bg_typo {font-size:98px;letter-spacing:0.06em;}
 #section_a .slide_plazen .plazen_device_img {height:560px !important;}
 #section_a .slide_plazen .plazen_benefit_list {gap:28px;}
 }
 
 /* 태블릿 (651px ~ 1024px, 768px 포함) */
 @media only screen and (max-width:1024px) {
-#section_a .slide_plazen::before {height:52%;}
 #section_a .slide_plazen .plazen_container {padding:44px 32px 68px;}
-#section_a .slide_plazen .plazen_layout {grid-template-columns:minmax(0,1fr) 260px;grid-template-areas:"text visual" "features features";column-gap:28px;row-gap:38px;}
+#section_a .slide_plazen .plazen_layout {grid-template-columns:minmax(0,1fr) 270px;grid-template-areas:"text visual" "features features";column-gap:36px;row-gap:38px;}
 #section_a .slide_plazen .plazen_text {align-self:center;}
 #section_a .slide_plazen .plazen_eyebrow {margin-bottom:14px;}
 #section_a .slide_plazen .plazen_title {font-size:clamp(38px,5.2vw,52px);margin-bottom:10px;}
 #section_a .slide_plazen .plazen_head {font-size:21px;margin-bottom:14px;}
 #section_a .slide_plazen .plazen_desc {font-size:16px;line-height:1.78;}
-#section_a .slide_plazen .plazen_visual::before {width:440px;height:440px;left:55%;}
-#section_a .slide_plazen .plazen_spotlight {width:290px;height:290px;left:58%;}
-#section_a .slide_plazen .plazen_bg_typo {font-size:64px;left:54%;}
+#section_a .slide_plazen .plazen_visual::before {width:340px;height:340px;}
+#section_a .slide_plazen .plazen_bg_typo {font-size:62px;letter-spacing:0.06em;}
 #section_a .slide_plazen .plazen_device_img {height:390px !important;}
 #section_a .slide_plazen .plazen_benefit_list {gap:24px;}
 #section_a .slide_plazen .plazen_num {font-size:30px;margin-bottom:10px;}
@@ -101,7 +96,6 @@ font-weight:900; black
 #section_a .main_swiper {height:600px;}
 #section_a .swiper-slide {height:600px;}
 #section_a .slide_text p {font-size:31px;text-shadow:0 1px 2px rgb(255 255 255 / 0%),0 2px 8px rgb(0 0 0 / 45%);}
-#section_a .slide_plazen::before {height:54%;}
 #section_a .slide_plazen .plazen_container {padding:16px 20px 34px;align-items:center;}
 #section_a .slide_plazen .plazen_layout {grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"text" "visual" "features";column-gap:0;row-gap:12px;}
 #section_a .slide_plazen .plazen_eyebrow {margin-bottom:5px;font-size:11.5px;letter-spacing:0.18em;}
@@ -109,9 +103,8 @@ font-weight:900; black
 #section_a .slide_plazen .plazen_head {font-size:16px;margin-bottom:5px;}
 #section_a .slide_plazen .plazen_desc {font-size:13px;line-height:1.54;}
 #section_a .slide_plazen .plazen_desc br {display:none;}
-#section_a .slide_plazen .plazen_visual::before {width:214px;height:214px;left:53%;top:44%;}
-#section_a .slide_plazen .plazen_spotlight {width:146px;height:146px;left:55%;top:42%;}
-#section_a .slide_plazen .plazen_bg_typo {font-size:52px;left:50%;top:40%;}
+#section_a .slide_plazen .plazen_visual::before {width:210px;height:210px;}
+#section_a .slide_plazen .plazen_bg_typo {font-size:64px;letter-spacing:0.06em;}
 #section_a .slide_plazen .plazen_visual::after {width:98px;height:12px;bottom:-4px;}
 #section_a .slide_plazen .plazen_device_img {height:142px !important;max-height:142px !important;}
 #section_a .slide_plazen .plazen_benefit_list {grid-template-columns:minmax(0,1fr);gap:11px;min-width:0;}

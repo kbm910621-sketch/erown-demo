@@ -226,7 +226,6 @@ $(function () {
                         </div>
 
                         <div class="plazen_visual">
-                            <span class="plazen_spotlight" aria-hidden="true"></span>
                             <span class="plazen_bg_typo" aria-hidden="true">PLAZEN</span>
                             <img src="/images/plazen_device.png" alt="플라젠 3D RCT 신경치료 의료기기" class="plazen_device_img wow fadeIn" data-wow-duration="1.4s" data-wow-delay="0.2s" data-wow-offset="1">
                         </div>
