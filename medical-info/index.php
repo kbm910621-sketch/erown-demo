@@ -233,7 +233,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                     <div>
                         <span class="medinfo_sec_num">SECTION 01</span>
                         <h2>생생치과 소개 및 기본정보</h2>
-                        <p class="medinfo_sec_sub">상무지구 한자리에서 치아 보존과 책임 진료를 원칙으로 진료하는 의료기관입니다.</p>
+                        <p class="medinfo_sec_sub">상무지구 한자리에서 13년간 치아 보존과 책임 진료를 원칙으로 진료해 온 의료기관입니다.</p>
                     </div>
                     <a href="/contents/a_type/a_3.php" class="medinfo_more_link">병원 둘러보기 →</a>
                 </div>
@@ -244,6 +244,8 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                         <dd>생생치과의원</dd>
                         <dt>대표원장</dt>
                         <dd>박현우 (보건복지부 인증 통합치의학과 전문의)</dd>
+                        <dt>진료 연혁</dt>
+                        <dd>상무지구 한자리에서 13년간 지속 진료 (평생주치의 사후관리 지향)</dd>
                         <dt>주소</dt>
                         <dd>광주광역시 서구 상무중앙로 7, 4층 401호 (상무역 4번 출구 인근 상무타워 4층)</dd>
                         <dt>전화번호</dt>
