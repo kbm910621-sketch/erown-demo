@@ -226,26 +226,24 @@ $(function () {
                         </div>
 
                         <div class="plazen_visual">
+                            <span class="plazen_spotlight" aria-hidden="true"></span>
                             <span class="plazen_bg_typo" aria-hidden="true">PLAZEN</span>
-                            <img src="/images/plazen_device.png" alt="플라젠 3D RCT 신경치료 의료기기" class="plazen_device_img wow fadeIn" data-wow-duration="1.2s" data-wow-delay="0.2s" data-wow-offset="1">
+                            <img src="/images/plazen_device.png" alt="플라젠 3D RCT 신경치료 의료기기" class="plazen_device_img wow fadeIn" data-wow-duration="1.4s" data-wow-delay="0.2s" data-wow-offset="1">
                         </div>
 
                         <div class="plazen_benefit_list">
-                            <div class="plazen_benefit_item wow fadeInDown" data-wow-duration="0.9s" data-wow-delay="0.7s" data-wow-offset="1">
+                            <div class="plazen_benefit_item wow plazen_fade_down" data-wow-duration="1.0s" data-wow-delay="0.5s" data-wow-offset="1">
                                 <span class="plazen_num">01</span>
-                                <span class="plazen_num_line" aria-hidden="true"></span>
                                 <strong>내원 부담 완화</strong>
                                 <p>진료 계획에 따라 <br>내원 횟수를 줄일 수 있습니다.</p>
                             </div>
-                            <div class="plazen_benefit_item wow fadeInDown" data-wow-duration="0.9s" data-wow-delay="0.85s" data-wow-offset="1">
+                            <div class="plazen_benefit_item wow plazen_fade_down" data-wow-duration="1.0s" data-wow-delay="0.7s" data-wow-offset="1">
                                 <span class="plazen_num">02</span>
-                                <span class="plazen_num_line" aria-hidden="true"></span>
                                 <strong>정밀한 근관 치료</strong>
                                 <p>복잡한 구조와 미세한 근관까지 <br>고려한 신경치료에 활용됩니다.</p>
                             </div>
-                            <div class="plazen_benefit_item wow fadeInDown" data-wow-duration="0.9s" data-wow-delay="1.0s" data-wow-offset="1">
+                            <div class="plazen_benefit_item wow plazen_fade_down" data-wow-duration="1.0s" data-wow-delay="0.9s" data-wow-offset="1">
                                 <span class="plazen_num">03</span>
-                                <span class="plazen_num_line" aria-hidden="true"></span>
                                 <strong>편안한 치료 과정</strong>
                                 <p>근관 내부 상태를 정밀하게 <br>확인하며 신경치료를 진행합니다.</p>
                             </div>

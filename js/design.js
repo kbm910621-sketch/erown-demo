@@ -282,6 +282,7 @@ if ($('#integratedPopup').length && $('#integratedPopup').is(':visible')) {
 	var isCurrentlyActive = primarySlide.classList.contains('swiper-slide-active');
 
 	function getAnimName(el) {
+		if (el.classList.contains('plazen_fade_down')) return 'plazenBenefitDown';
 		if (el.classList.contains('fadeInUp')) return 'fadeInUp';
 		if (el.classList.contains('fadeInDown')) return 'fadeInDown';
 		if (el.classList.contains('fadeIn')) return 'fadeIn';
