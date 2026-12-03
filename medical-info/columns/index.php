@@ -13,10 +13,10 @@ $active_cat = in_array($requested_cat, $categories, true) ? $requested_cat : '';
 $columns = medinfo_get_published_columns($active_cat);
 
 $custom_page_title = ($active_cat !== '')
-    ? $active_cat . " - 생생치과 진료 가이드 | 상무지구 생생치과의원"
-    : "생생치과 진료 가이드 | 상무지구 생생치과의원";
+    ? $active_cat . " - 생생치과 진료 가이드 | 광주 상무지구 치과 생생치과의원"
+    : "생생치과 진료 가이드 | 광주 상무지구 치과 생생치과의원";
 $custom_meta_desc = "전남광주통합특별시 서구 상무지구 생생치과의원의 진료 가이드 목록입니다. 임플란트, 치아교정, 신경치료, 자연치아 보존, 치주질환, 구강건강관리 등 환자들이 자주 묻는 질문과 실제 진단·치료 기준을 정리해 안내합니다.";
-$custom_meta_keywords = "생생치과 진료 가이드, 상무지구 치과 Q&A, 임플란트 과정, 플라젠 신경치료, 치아교정 진단, 자연치아 보존, 치주질환, 구강건강관리";
+$custom_meta_keywords = "생생치과 진료 가이드, 광주 치과, 광주 상무지구 치과, 임플란트 과정, 플라젠 신경치료, 치아교정 진단, 자연치아 보존, 치주질환, 구강건강관리";
 $custom_canonical_path = "/medical-info/columns/index.php";
 $custom_og_type = "website";
 $custom_extra_css = array("/css/medical-info.css");

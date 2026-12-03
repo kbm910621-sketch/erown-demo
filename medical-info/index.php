@@ -5,9 +5,9 @@ require_once dirname(__FILE__) . "/columns/repository.php";
 
 $recent_columns = medinfo_get_published_columns('', 4);
 
-$custom_page_title = "생생치과 진료정보 종합 안내 | 상무지구 생생치과의원";
-$custom_meta_desc = "전남광주통합특별시 서구 상무지구 한자리 13년 생생치과의원 진료정보 종합 안내. 보건복지부 인증 통합치의학과 전문의 박현우 대표원장 진료, 임플란트·치아교정·심미치료·자연치아 보존 및 플라젠 신경치료, 3D CT·i700 구강스캐너·큐레이(Q-ray)·압력 제어 마취 보조 장비, 치아보험 청구 안내·일요일 진료 및 오시는 길.";
-$custom_meta_keywords = "생생치과, 생생치과의원, 상무지구 치과, 전남광주통합특별시 서구 치과, 박현우 원장, 통합치의학과 전문의, 임플란트, 치아교정, 심미치료, 플라젠 신경치료, 큐레이 진단, 자연치아 보존, i700 구강스캐너, 3D CT, 일요일 진료, 치아보험 청구 안내";
+$custom_page_title = "생생치과 진료정보 종합 안내 | 광주 상무지구 치과 생생치과의원";
+$custom_meta_desc = "전남광주통합특별시 서구 상무지구 한자리 13년 광주 치과 생생치과의원 진료정보 종합 안내. 보건복지부 인증 통합치의학과 전문의 박현우 대표원장 진료, 임플란트·치아교정·심미치료·자연치아 보존 및 플라젠 신경치료, 3D CT·i700 구강스캐너·큐레이(Q-ray)·압력 제어 마취 보조 장비, 치아보험 청구 안내·일요일 진료 및 오시는 길.";
+$custom_meta_keywords = "생생치과, 생생치과의원, 광주 치과, 광주 상무지구 치과, 전남광주통합특별시 서구 치과, 박현우 원장, 통합치의학과 전문의, 임플란트, 치아교정, 심미치료, 플라젠 신경치료, 큐레이 진단, 자연치아 보존, i700 구강스캐너, 3D CT, 일요일 진료, 치아보험 청구 안내";
 $custom_canonical_path = "/medical-info/index.php";
 $custom_og_type = "article";
 $custom_extra_css = array("/css/medical-info.css");
@@ -194,7 +194,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                 <span class="medinfo_eyebrow">SAENGSAENG DENTAL CLINIC · MEDICAL INFORMATION</span>
                 <h1>생생치과 진료정보 종합 안내</h1>
                 <p class="medinfo_hero_lead">
-                    상무지구 한자리에서 13년간 진료해 온 생생치과의원의 의료진 자격, 주요 진료 분야,
+                    전남광주통합특별시 서구 상무지구 한자리에서 13년간 진료해 온 광주 치과 생생치과의원의 의료진 자격, 주요 진료 분야,
                     디지털 진단 및 보조 장비, 감염관리 절차, 내원 안내를 투명하고 정확하게 정리한 종합 의료정보 페이지입니다.
                 </p>
 
@@ -284,9 +284,9 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                 </div>
 
                 <div class="medinfo_prose">
-                    <h3>상무지구 치과 내원 전, 무엇부터 확인해야 할까</h3>
+                    <h3>광주 치과(상무지구 생생치과의원) 내원 전, 무엇부터 확인해야 할까</h3>
                     <p>
-                        치과를 알아볼 때 가장 먼저 확인해야 할 점은 현재 본인의 구강 상태에서 어떤 진료가 필요한지 정리하고,
+                        광주에서 치과를 알아볼 때 가장 먼저 확인해야 할 점은 현재 본인의 구강 상태에서 어떤 진료가 필요한지 정리하고,
                         그 진료를 담당하는 의료진의 자격과 보유 진단 장비, 진료 절차를 살피는 것입니다.
                     </p>
                     <p>
