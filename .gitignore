@@ -1,7 +1,6 @@
 .DS_Store
 Thumbs.db
 .well-known/
-_backup_plazen/
 lib/db_conn.php
 phpMyAdmin/
 exit/
