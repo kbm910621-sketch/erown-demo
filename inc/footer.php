@@ -52,6 +52,7 @@
             <li><a href="/contents/e_type/e_1.php">심미치료</a></li>
             <li><a href="/contents/f_type/f_1.php">자연치아살리기</a></li>
             <li><a href="/board/notice/list.php">치과소식</a></li>
+            <li><a href="/medical-info/index.php">치과 진료정보</a></li>
             <!-- <li><a href="#;">사이트맵</a></li> -->
         </ul>
         <div class="address">
