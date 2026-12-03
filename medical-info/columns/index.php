@@ -13,10 +13,10 @@ $active_cat = in_array($requested_cat, $categories, true) ? $requested_cat : '';
 $columns = medinfo_get_published_columns($active_cat);
 
 $custom_page_title = ($active_cat !== '')
-    ? $active_cat . " - 생생치과 전문칼럼 | 광주 상무지구 생생치과의원"
-    : "생생치과 전문칼럼 | 광주 상무지구 생생치과의원";
-$custom_meta_desc = "광주광역시 서구 상무지구 생생치과의원의 전문칼럼 목록입니다. 임플란트, 치아교정, 신경치료, 자연치아 보존, 치주질환, 구강건강관리 등 실제 진단 과정과 치료 기준을 정리해 안내합니다.";
-$custom_meta_keywords = "생생치과 전문칼럼, 광주 상무지구 치과 칼럼, 임플란트 과정, 플라젠 신경치료, 치아교정 진단, 자연치아 보존, 치주질환, 구강건강관리";
+    ? $active_cat . " - 생생치과 진료 가이드 | 광주 상무지구 생생치과의원"
+    : "생생치과 진료 가이드 | 광주 상무지구 생생치과의원";
+$custom_meta_desc = "광주광역시 서구 상무지구 생생치과의원의 진료 가이드 목록입니다. 임플란트, 치아교정, 신경치료, 자연치아 보존, 치주질환, 구강건강관리 등 환자들이 자주 묻는 질문과 실제 진단·치료 기준을 정리해 안내합니다.";
+$custom_meta_keywords = "생생치과 진료 가이드, 광주 상무지구 치과 Q&A, 임플란트 과정, 플라젠 신경치료, 치아교정 진단, 자연치아 보존, 치주질환, 구강건강관리";
 $custom_canonical_path = "/medical-info/columns/index.php";
 $custom_og_type = "website";
 $custom_extra_css = array("/css/medical-info.css");
@@ -77,7 +77,7 @@ $structured_data = array(
                 array(
                     "@type" => "ListItem",
                     "position" => 3,
-                    "name" => "생생치과 전문칼럼",
+                    "name" => "생생치과 진료 가이드",
                     "item" => $list_full_url
                 )
             )
@@ -106,12 +106,12 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                     <span aria-hidden="true">›</span>
                     <a href="/medical-info/index.php">치과 진료정보</a>
                     <span aria-hidden="true">›</span>
-                    <span>생생치과 전문칼럼</span>
+                    <span>생생치과 진료 가이드</span>
                 </nav>
-                <span class="medinfo_eyebrow">SAENGSAENG DENTAL CLINIC · COLUMNS</span>
-                <h1>생생치과 전문칼럼</h1>
+                <span class="medinfo_eyebrow">SAENGSAENG DENTAL CLINIC · TREATMENT GUIDE</span>
+                <h1>생생치과 진료 가이드</h1>
                 <p class="medinfo_hero_lead">
-                    치과 진료와 치료에 대한 궁금증을 풀어드립니다. 생생치과의 실제 진단 장비, 치료 절차 및 보존 기준을 중심으로 정리한 칼럼 모음입니다.
+                    치과 진료와 치료에 대한 궁금증을 풀어드립니다. 환자들이 자주 묻는 질문을 중심으로 실제 진단 장비, 치료 절차 및 보존 기준을 정리한 안내 모음입니다.
                 </p>
                 <div class="medinfo_cta_row">
                     <a href="/medical-info/index.php" class="medinfo_btn_sub">← 치과 진료정보 전체로 돌아가기</a>
@@ -121,7 +121,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
 
         <section class="medinfo_sec">
             <div class="medinfo_inner">
-                <div class="medinfo_cat_tabs" role="navigation" aria-label="전문칼럼 카테고리">
+                <div class="medinfo_cat_tabs" role="navigation" aria-label="진료 가이드 카테고리">
                     <a href="/medical-info/columns/index.php" class="medinfo_cat_tab<?php echo ($active_cat === '') ? ' is_active' : ''; ?>">
                         전체 <span class="medinfo_cat_count">(<?php echo (int)$total_count; ?>)</span>
                     </a>
@@ -155,7 +155,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                 </ul>
                 <?php } else { ?>
                 <div class="medinfo_empty_box">
-                    선택하신 카테고리에 공개된 전문칼럼이 아직 등록되지 않았습니다.<br>
+                    선택하신 카테고리에 공개된 진료 가이드가 아직 등록되지 않았습니다.<br>
                     전체 목록이나 <a href="/medical-info/index.php">치과 진료정보 종합 안내</a>에서 진료 분야별 상세 내용을 확인하실 수 있습니다.
                 </div>
                 <?php } ?>

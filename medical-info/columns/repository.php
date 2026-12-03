@@ -1,6 +1,6 @@
 <?php
 /**
- * 생생치과 전문칼럼 데이터 저장소 어댑터 (PHP 5.2+ 호환)
+ * 생생치과 진료 가이드 데이터 저장소 어댑터 (PHP 5.2+ 호환)
  *
  * 기존 구강건강정보 게시판(/board/event/) DB와 완전히 분리된 구조입니다.
  * 추후 이로운마케팅 전용 관리자 글쓰기 기능 구축 시 본 파일의 저장소 백엔드만
@@ -10,7 +10,7 @@
 define('MEDINFO_COLUMNS_DATA_FILE', dirname(__FILE__) . '/data/columns.json');
 
 /**
- * 허용된 전문칼럼 카테고리 목록을 반환합니다.
+ * 허용된 진료 가이드 카테고리 목록을 반환합니다.
  */
 function medinfo_get_column_categories() {
     return array(

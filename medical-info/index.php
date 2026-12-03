@@ -233,7 +233,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                     <li><a href="#faq">08. FAQ</a></li>
                     <li><a href="#location">09. 진료시간·위치</a></li>
                     <li><a href="#media">10. 언론·방송</a></li>
-                    <li><a href="#columns">11. 전문칼럼</a></li>
+                    <li><a href="#columns">11. 진료 가이드</a></li>
                 </ul>
             </div>
         </nav>
@@ -818,13 +818,13 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
             </div>
         </section>
 
-        <!-- 11. 생생치과 전문칼럼 -->
+        <!-- 11. 생생치과 진료 가이드 -->
         <section id="columns" class="medinfo_sec">
             <div class="medinfo_inner">
                 <div class="medinfo_sec_head">
                     <div>
                         <span class="medinfo_sec_num">SECTION 11</span>
-                        <h2>생생치과 전문칼럼</h2>
+                        <h2>생생치과 진료 가이드</h2>
                         <p class="medinfo_sec_sub">치과 진료와 치료에 대한 궁금증을 풀어드립니다.</p>
                     </div>
                     <a href="/medical-info/columns/index.php" class="medinfo_more_link">전체보기 →</a>
@@ -846,7 +846,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                     <?php } ?>
                 </div>
                 <?php } else { ?>
-                <div class="medinfo_empty_box">등록된 전문칼럼이 아직 없습니다.</div>
+                <div class="medinfo_empty_box">등록된 진료 가이드가 아직 없습니다.</div>
                 <?php } ?>
             </div>
         </section>

@@ -128,7 +128,7 @@
 .medinfo_ext_link {display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:18px;padding-top:14px;border-top:1px solid #EDF0F5;width:100%;font-size:14px;font-weight:600;color:#203B75;text-decoration:none;}
 .medinfo_ext_link:hover {text-decoration:underline;}
 
-/* 11 생생치과 전문칼럼 (인덱스 요약 노출) */
+/* 11 생생치과 진료 가이드 (인덱스 요약 노출) */
 .medinfo_col_preview_grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;border-top:1px solid #15191E;}
 .medinfo_col_preview_item {border-bottom:1px solid #E2E6EE;}
 .medinfo_col_preview_link {display:block;padding:26px 4px;text-decoration:none;transition:background-color 0.2s;}
@@ -139,7 +139,7 @@
 .medinfo_col_preview_link h3 {margin:0 0 8px;font-size:18px;font-weight:700;color:#15191E;line-height:1.45;}
 .medinfo_col_preview_link p {margin:0;font-size:14.5px;color:#49525E;line-height:1.68;}
 
-/* 전문칼럼 목록 페이지 (/medical-info/columns/index.php) */
+/* 진료 가이드 목록 페이지 (/medical-info/columns/index.php) */
 .medinfo_cat_tabs {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;}
 .medinfo_cat_tab {display:inline-flex;align-items:center;gap:6px;padding:8px 15px;background:#FFFFFF;border:1px solid #DCE1EA;border-radius:4px;font-size:14px;font-weight:500;color:#3D4552;text-decoration:none;}
 .medinfo_cat_tab:hover,.medinfo_cat_tab.is_active {background:#203B75;border-color:#203B75;color:#FFFFFF;}
@@ -153,7 +153,7 @@
 .medinfo_col_archive_date {text-align:right;font-size:13.5px;color:#687280;}
 .medinfo_empty_box {padding:48px 24px;text-align:center;background:#F9FAFC;border:1px solid #E2E6EE;border-radius:6px;color:#555F6E;font-size:15px;}
 
-/* 전문칼럼 상세 페이지 (/medical-info/columns/view.php) */
+/* 진료 가이드 상세 페이지 (/medical-info/columns/view.php) */
 .medinfo_article_wrap {max-width:860px;margin:0 auto;}
 .medinfo_article_header {padding-bottom:26px;border-bottom:1px solid #15191E;margin-bottom:36px;}
 .medinfo_article_header h1 {margin:14px 0 14px;font-size:34px;font-weight:700;color:#15191E;letter-spacing:-0.025em;line-height:1.32;}

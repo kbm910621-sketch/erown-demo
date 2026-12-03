@@ -25,16 +25,16 @@ if (!$col) {
     } else {
         header("HTTP/1.0 404 Not Found");
     }
-    $custom_page_title = "전문칼럼을 찾을 수 없습니다 | 생생치과의원";
-    $custom_meta_desc = "요청하신 생생치과 전문칼럼 게시글을 찾을 수 없거나 아직 공개되지 않았습니다.";
+    $custom_page_title = "진료 가이드를 찾을 수 없습니다 | 생생치과의원";
+    $custom_meta_desc = "요청하신 생생치과 진료 가이드 문서를 찾을 수 없거나 아직 공개되지 않았습니다.";
     $custom_canonical_path = "/medical-info/columns/index.php";
     $custom_og_type = "website";
 } else {
     $col_url_path = "/medical-info/columns/view.php?id=" . (int)$col['id'];
     $col_full_url = $schema_base_url . $col_url_path;
-    $custom_page_title = !empty($col['meta_title']) ? $col['meta_title'] : ($col['title'] . " | 생생치과 전문칼럼");
+    $custom_page_title = !empty($col['meta_title']) ? $col['meta_title'] : ($col['title'] . " | 생생치과 진료 가이드");
     $custom_meta_desc = !empty($col['meta_description']) ? $col['meta_description'] : $col['summary'];
-    $custom_meta_keywords = !empty($col['keywords']) ? $col['keywords'] : ($col['category'] . ", 생생치과, 생생치과 전문칼럼");
+    $custom_meta_keywords = !empty($col['keywords']) ? $col['keywords'] : ($col['category'] . ", 생생치과, 치과 진료 가이드");
     $custom_canonical_path = $col_url_path;
     $custom_og_type = "article";
 
@@ -58,9 +58,9 @@ if (!$col) {
                 "dateModified" => $modified_iso,
                 "inLanguage" => "ko-KR",
                 "author" => array(
-                    "@type" => "Person",
-                    "name" => "박현우",
-                    "jobTitle" => "대표원장 · 보건복지부 인증 통합치의학과 전문의"
+                    "@type" => "Dentist",
+                    "@id" => $schema_base_url . "/#dentist",
+                    "name" => "생생치과의원"
                 ),
                 "publisher" => array(
                     "@type" => "Dentist",
@@ -87,7 +87,7 @@ if (!$col) {
                     array(
                         "@type" => "ListItem",
                         "position" => 3,
-                        "name" => "생생치과 전문칼럼",
+                        "name" => "생생치과 진료 가이드",
                         "item" => $schema_base_url . "/medical-info/columns/index.php"
                     ),
                     array(
@@ -110,7 +110,7 @@ foreach ($all_columns as $item) {
         $other_columns[] = $item;
     }
 }
-$other_columns = array_slice($other_columns, 0, 3);
+$other_columns = array_slice($other_columns, 0, 4);
 
 include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
 ?>
@@ -129,10 +129,10 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
         <section class="medinfo_sec">
             <div class="medinfo_inner">
                 <div class="medinfo_empty_box">
-                    <h1>요청하신 전문칼럼을 찾을 수 없습니다.</h1>
-                    <p>삭제되었거나 아직 공개되지 않은 게시글일 수 있습니다.</p>
+                    <h1>요청하신 진료 가이드를 찾을 수 없습니다.</h1>
+                    <p>삭제되었거나 아직 공개되지 않은 안내 문서일 수 있습니다.</p>
                     <div class="medinfo_cta_row" style="justify-content:center;">
-                        <a href="/medical-info/columns/index.php" class="medinfo_btn_primary">전문칼럼 전체보기</a>
+                        <a href="/medical-info/columns/index.php" class="medinfo_btn_primary">진료 가이드 전체보기</a>
                         <a href="/medical-info/index.php" class="medinfo_btn_sub">치과 진료정보 보기</a>
                     </div>
                 </div>
@@ -147,7 +147,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                         <span aria-hidden="true">›</span>
                         <a href="/medical-info/index.php">치과 진료정보</a>
                         <span aria-hidden="true">›</span>
-                        <a href="/medical-info/columns/index.php">생생치과 전문칼럼</a>
+                        <a href="/medical-info/columns/index.php">생생치과 진료 가이드</a>
                         <span aria-hidden="true">›</span>
                         <span><?php echo htmlspecialchars($col['category'], ENT_QUOTES, 'UTF-8'); ?></span>
                     </nav>
@@ -156,8 +156,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                         <h1><?php echo htmlspecialchars($col['title'], ENT_QUOTES, 'UTF-8'); ?></h1>
                         <p class="medinfo_article_lead"><?php echo htmlspecialchars($col['summary'], ENT_QUOTES, 'UTF-8'); ?></p>
                         <div class="medinfo_article_meta">
-                            <span>작성: <?php echo htmlspecialchars(!empty($col['author']) ? $col['author'] : '박현우 대표원장 (통합치의학과 전문의)', ENT_QUOTES, 'UTF-8'); ?></span>
-                            <span>작성일: <time datetime="<?php echo htmlspecialchars($col['published_at'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($col['published_at'], ENT_QUOTES, 'UTF-8'); ?></time></span>
+                            <span>등록일: <time datetime="<?php echo htmlspecialchars($col['published_at'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($col['published_at'], ENT_QUOTES, 'UTF-8'); ?></time></span>
                             <span>의료기관: 생생치과의원 (광주 서구 상무지구)</span>
                         </div>
                     </div>
@@ -210,8 +209,8 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                     </aside>
                     <?php } ?>
 
-                    <nav class="medinfo_article_footer_nav" aria-label="칼럼 이동">
-                        <a href="/medical-info/columns/index.php" class="medinfo_btn_sub">← 전문칼럼 목록으로</a>
+                    <nav class="medinfo_article_footer_nav" aria-label="진료 가이드 이동">
+                        <a href="/medical-info/columns/index.php" class="medinfo_btn_sub">← 진료 가이드 목록으로</a>
                         <a href="/medical-info/index.php#location" class="medinfo_btn_primary">진료시간·예약 안내 보기</a>
                     </nav>
                 </article>
@@ -224,8 +223,8 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                 <div class="medinfo_article_wrap">
                     <div class="medinfo_sec_head">
                         <div>
-                            <span class="medinfo_sec_num">MORE COLUMNS</span>
-                            <h2>다른 생생치과 전문칼럼</h2>
+                            <span class="medinfo_sec_num">MORE GUIDES</span>
+                            <h2>다른 생생치과 진료 가이드</h2>
                         </div>
                         <a href="/medical-info/columns/index.php" class="medinfo_more_link">전체보기 →</a>
                     </div>
