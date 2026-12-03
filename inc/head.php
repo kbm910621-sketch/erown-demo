@@ -64,6 +64,7 @@ $head_og_image = !empty($custom_og_image) ? $custom_og_image : $key_img;
 <meta name="naver-site-verification" content="b35fbcc7c1687dd25672aa3caa4d171e5b3f8a76" />
 
 <link rel="canonical" href="<?=htmlspecialchars($head_canonical, ENT_QUOTES, 'UTF-8')?>">
+<link rel="alternate" type="application/rss+xml" title="생생치과의원 진료정보 RSS" href="<?=htmlspecialchars($site_base_url . '/rss.xml', ENT_QUOTES, 'UTF-8')?>">
 
 <meta name="keywords" content="<?=htmlspecialchars($head_keywords, ENT_QUOTES, 'UTF-8')?>"><!-- 키워드 제공 -->
 <meta name="description" content="<?=htmlspecialchars($head_desc, ENT_QUOTES, 'UTF-8')?>"><!-- 요약정보 -->

@@ -1,22 +1,13 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
-  <channel>
-    <title>생생치과</title>
-    <link>http://livelivedental.com/</link>
-    <description>12년간 상무지구에서 책임있게 임플란트 치료만을 위해 걸어온 치과</description>
-    <item>
-      <title>임플란트</title>
-      <link>http://livelivedental.com/contents/c_type/c_1.php</link>
-      <description>환자의 상태에 알맞는 맞춤 임플란트</description>
-      <pubDate>발행시간</pubDate>
-      <guid>http://livelivedental.com/contents/c_type/c_1.php</guid>
-    </item>
-    <item>
-      <title>치아교정</title>
-      <link>http://livelivedental.com/contents/d_type/d_1.php</link>
-      <description>대표원장이 책임진료합니다.</description>
-      <pubDate>발행시간</pubDate>
-      <guid>http://livelivedental.com/contents/d_type/d_1.php</guid>
-    </item>
-  </channel>
-</rss>
+<?php
+header("Content-Type: application/rss+xml; charset=utf-8");
+require_once dirname(__FILE__) . "/medical-info/columns/repository.php";
+
+$feed_conn = null;
+if (file_exists(dirname(__FILE__) . "/lib/db_conn.php")) {
+    @include_once dirname(__FILE__) . "/lib/db_conn.php";
+    if (isset($conn) && $conn) {
+        $feed_conn = $conn;
+    }
+}
+$base_url = medinfo_get_site_base_url($feed_conn);
+echo medinfo_build_rss_xml($base_url);

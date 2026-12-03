@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: http://livelivedental.com/sitemap.xml
