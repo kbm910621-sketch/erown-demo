@@ -1,10 +1,10 @@
 <?php
 header("Content-Type: application/xml; charset=utf-8");
-require_once __DIR__ . "/medical-info/columns/repository.php";
+require_once dirname(__FILE__) . "/medical-info/columns/repository.php";
 
 $sitemap_base_url = "http://livelivedental.com";
-if (file_exists(__DIR__ . "/lib/db_conn.php")) {
-    @include_once __DIR__ . "/lib/db_conn.php";
+if (file_exists(dirname(__FILE__) . "/lib/db_conn.php")) {
+    @include_once dirname(__FILE__) . "/lib/db_conn.php";
     if (isset($conn) && $conn) {
         $kw_res = @mysqli_query($conn, "SELECT key_ch2 FROM keyword LIMIT 1");
         if ($kw_res) {

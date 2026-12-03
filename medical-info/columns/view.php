@@ -1,7 +1,7 @@
 <?php
 include_once $_SERVER['DOCUMENT_ROOT'] . "/lib/db_conn.php";
 include_once $_SERVER['DOCUMENT_ROOT'] . "/lib/common.php";
-require_once __DIR__ . "/repository.php";
+require_once dirname(__FILE__) . "/repository.php";
 
 $col_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 $col = medinfo_get_published_column_by_id($col_id);
@@ -22,6 +22,8 @@ $custom_extra_css = array("/css/medical-info.css");
 if (!$col) {
     if (function_exists('http_response_code')) {
         http_response_code(404);
+    } else {
+        header("HTTP/1.0 404 Not Found");
     }
     $custom_page_title = "전문칼럼을 찾을 수 없습니다 | 생생치과의원";
     $custom_meta_desc = "요청하신 생생치과 전문칼럼 게시글을 찾을 수 없거나 아직 공개되지 않았습니다.";
@@ -98,7 +100,7 @@ if (!$col) {
             )
         )
     );
-    $custom_json_ld = json_encode($structured_data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    $custom_json_ld = medinfo_json_encode($structured_data);
 }
 
 $all_columns = medinfo_get_published_columns();

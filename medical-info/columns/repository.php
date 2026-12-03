@@ -1,13 +1,13 @@
 <?php
 /**
- * 생생치과 전문칼럼 데이터 저장소 어댑터
+ * 생생치과 전문칼럼 데이터 저장소 어댑터 (PHP 5.2+ 호환)
  *
  * 기존 구강건강정보 게시판(/board/event/) DB와 완전히 분리된 구조입니다.
  * 추후 이로운마케팅 전용 관리자 글쓰기 기능 구축 시 본 파일의 저장소 백엔드만
  * JSON 파일에서 전용 DB 테이블로 교체하면 목록·상세·진료정보·사이트맵에 동일하게 연동됩니다.
  */
 
-define('MEDINFO_COLUMNS_DATA_FILE', __DIR__ . '/data/columns.json');
+define('MEDINFO_COLUMNS_DATA_FILE', dirname(__FILE__) . '/data/columns.json');
 
 /**
  * 허용된 전문칼럼 카테고리 목록을 반환합니다.
@@ -21,6 +21,56 @@ function medinfo_get_column_categories() {
         '치주질환',
         '구강건강관리'
     );
+}
+
+/**
+ * PHP 5.2 환경에서도 경고 없이 동작하는 UTF-8 JSON 직렬화 헬퍼입니다.
+ */
+function medinfo_json_encode($value) {
+    if (defined('JSON_UNESCAPED_UNICODE') && defined('JSON_UNESCAPED_SLASHES') && defined('JSON_PRETTY_PRINT')) {
+        return json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    }
+    return medinfo_json_encode_fallback($value);
+}
+
+function medinfo_json_encode_fallback($value) {
+    if (is_null($value)) {
+        return 'null';
+    }
+    if (is_bool($value)) {
+        return $value ? 'true' : 'false';
+    }
+    if (is_int($value) || is_float($value)) {
+        return (string)$value;
+    }
+    if (is_string($value)) {
+        $search = array("\\", "\"", "\n", "\r", "\t", "\x08", "\x0c", "</");
+        $replace = array("\\\\", "\\\"", "\\n", "\\r", "\\t", "\\b", "\\f", "<\\/");
+        return '"' . str_replace($search, $replace, $value) . '"';
+    }
+    if (is_array($value)) {
+        $is_list = true;
+        $idx = 0;
+        foreach ($value as $k => $v) {
+            if ($k !== $idx) {
+                $is_list = false;
+                break;
+            }
+            $idx++;
+        }
+        $parts = array();
+        if ($is_list) {
+            foreach ($value as $v) {
+                $parts[] = medinfo_json_encode_fallback($v);
+            }
+            return '[' . implode(',', $parts) . ']';
+        }
+        foreach ($value as $k => $v) {
+            $parts[] = medinfo_json_encode_fallback((string)$k) . ':' . medinfo_json_encode_fallback($v);
+        }
+        return '{' . implode(',', $parts) . '}';
+    }
+    return '""';
 }
 
 /**
@@ -39,6 +89,23 @@ function medinfo_load_raw_columns() {
         return array();
     }
     return $decoded;
+}
+
+/**
+ * 칼럼 최신순 정렬 비교 함수 (PHP 5.2 호환을 위해 명명된 함수 사용).
+ */
+function medinfo_compare_columns($a, $b) {
+    $da = isset($a['published_at']) ? $a['published_at'] : '';
+    $db = isset($b['published_at']) ? $b['published_at'] : '';
+    if ($da === $db) {
+        $ia = isset($a['id']) ? (int)$a['id'] : 0;
+        $ib = isset($b['id']) ? (int)$b['id'] : 0;
+        if ($ib === $ia) {
+            return 0;
+        }
+        return ($ib > $ia) ? 1 : -1;
+    }
+    return strcmp($db, $da);
 }
 
 /**
@@ -69,14 +136,7 @@ function medinfo_get_published_columns($category = '', $limit = 0) {
         $published[] = $item;
     }
 
-    usort($published, function ($a, $b) {
-        $da = isset($a['published_at']) ? $a['published_at'] : '';
-        $db = isset($b['published_at']) ? $b['published_at'] : '';
-        if ($da === $db) {
-            return (int)$b['id'] - (int)$a['id'];
-        }
-        return strcmp($db, $da);
-    });
+    usort($published, 'medinfo_compare_columns');
 
     if ((int)$limit > 0) {
         return array_slice($published, 0, (int)$limit);

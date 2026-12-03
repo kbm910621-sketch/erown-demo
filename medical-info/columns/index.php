@@ -1,7 +1,7 @@
 <?php
 include_once $_SERVER['DOCUMENT_ROOT'] . "/lib/db_conn.php";
 include_once $_SERVER['DOCUMENT_ROOT'] . "/lib/common.php";
-require_once __DIR__ . "/repository.php";
+require_once dirname(__FILE__) . "/repository.php";
 
 $categories = medinfo_get_column_categories();
 $cat_counts = medinfo_get_column_category_counts();
@@ -84,7 +84,7 @@ $structured_data = array(
         )
     )
 );
-$custom_json_ld = json_encode($structured_data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+$custom_json_ld = medinfo_json_encode($structured_data);
 
 include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
 ?>
