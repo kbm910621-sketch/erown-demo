@@ -118,14 +118,57 @@
 
 .medinfo_mt20 {margin-top:20px;}
 
-/* 10 전문칼럼 및 언론·방송 */
-.medinfo_col_grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px;}
-.medinfo_col_card {padding:22px;background:#FFFFFF;border:1px dashed #CBD3E1;border-radius:6px;}
-.medinfo_col_card.is_published {border-style:solid;border-color:#CFD6E2;}
-.medinfo_col_tag {display:inline-block;margin-bottom:8px;padding:3px 9px;background:#EEF2F8;border-radius:3px;font-size:12px;font-weight:600;color:#203B75;}
+/* 10 언론·방송 */
+.medinfo_media_grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:8px;}
+.medinfo_media_card {display:flex;flex-direction:column;justify-content:space-between;padding:28px;background:#FFFFFF;border:1px solid #E2E6EE;border-radius:6px;}
+.medinfo_col_tag {display:inline-block;margin-bottom:10px;padding:4px 10px;background:#EEF2F8;border-radius:3px;font-size:12px;font-weight:600;color:#203B75;}
 .medinfo_col_tag.is_accent {background:#203B75;color:#FFFFFF;}
-.medinfo_col_card h3 {margin:0 0 8px;font-size:17px;font-weight:700;color:#15191E;}
-.medinfo_col_card p {margin:0;font-size:14px;color:#555F6E;line-height:1.65;}
+.medinfo_media_card h3 {margin:0 0 10px;font-size:19px;font-weight:700;color:#15191E;line-height:1.45;}
+.medinfo_media_card p {margin:0;font-size:14.5px;color:#49525E;line-height:1.7;}
+.medinfo_ext_link {display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:18px;padding-top:14px;border-top:1px solid #EDF0F5;width:100%;font-size:14px;font-weight:600;color:#203B75;text-decoration:none;}
+.medinfo_ext_link:hover {text-decoration:underline;}
+
+/* 11 생생치과 전문칼럼 (인덱스 요약 노출) */
+.medinfo_col_preview_grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;border-top:1px solid #15191E;}
+.medinfo_col_preview_item {border-bottom:1px solid #E2E6EE;}
+.medinfo_col_preview_link {display:block;padding:26px 4px;text-decoration:none;transition:background-color 0.2s;}
+.medinfo_col_preview_link:hover h3 {color:#203B75;text-decoration:underline;}
+.medinfo_col_meta_row {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;}
+.medinfo_col_cat {display:inline-block;padding:3px 9px;background:#EEF2F8;border-radius:3px;font-size:12px;font-weight:600;color:#203B75;}
+.medinfo_col_date {font-size:13px;color:#687280;}
+.medinfo_col_preview_link h3 {margin:0 0 8px;font-size:18px;font-weight:700;color:#15191E;line-height:1.45;}
+.medinfo_col_preview_link p {margin:0;font-size:14.5px;color:#49525E;line-height:1.68;}
+
+/* 전문칼럼 목록 페이지 (/medical-info/columns/index.php) */
+.medinfo_cat_tabs {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;}
+.medinfo_cat_tab {display:inline-flex;align-items:center;gap:6px;padding:8px 15px;background:#FFFFFF;border:1px solid #DCE1EA;border-radius:4px;font-size:14px;font-weight:500;color:#3D4552;text-decoration:none;}
+.medinfo_cat_tab:hover,.medinfo_cat_tab.is_active {background:#203B75;border-color:#203B75;color:#FFFFFF;}
+.medinfo_cat_count {font-size:12px;opacity:0.8;}
+.medinfo_col_archive_list {margin:0;padding:0;list-style:none;border-top:2px solid #203B75;}
+.medinfo_col_archive_item {border-bottom:1px solid #E2E6EE;}
+.medinfo_col_archive_link {display:grid;grid-template-columns:130px 1fr 110px;gap:18px;align-items:baseline;padding:24px 10px;text-decoration:none;}
+.medinfo_col_archive_link:hover h2 {color:#203B75;text-decoration:underline;}
+.medinfo_col_archive_body h2 {margin:0 0 6px;font-size:20px;font-weight:700;color:#15191E;line-height:1.4;}
+.medinfo_col_archive_body p {margin:0;font-size:14.5px;color:#49525E;line-height:1.68;}
+.medinfo_col_archive_date {text-align:right;font-size:13.5px;color:#687280;}
+.medinfo_empty_box {padding:48px 24px;text-align:center;background:#F9FAFC;border:1px solid #E2E6EE;border-radius:6px;color:#555F6E;font-size:15px;}
+
+/* 전문칼럼 상세 페이지 (/medical-info/columns/view.php) */
+.medinfo_article_wrap {max-width:860px;margin:0 auto;}
+.medinfo_article_header {padding-bottom:26px;border-bottom:1px solid #15191E;margin-bottom:36px;}
+.medinfo_article_header h1 {margin:14px 0 14px;font-size:34px;font-weight:700;color:#15191E;letter-spacing:-0.025em;line-height:1.32;}
+.medinfo_article_lead {margin:0 0 18px;font-size:16.5px;color:#3D4552;line-height:1.75;}
+.medinfo_article_meta {display:flex;flex-wrap:wrap;gap:10px 20px;font-size:13.5px;color:#555F6E;}
+.medinfo_article_sec {margin-bottom:38px;}
+.medinfo_article_sec h2 {margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #E2E6EE;font-size:23px;font-weight:700;color:#15191E;line-height:1.38;}
+.medinfo_article_sec p {margin:0 0 14px;font-size:15.5px;color:#2B3340;line-height:1.82;}
+.medinfo_article_sub {margin:20px 0 0;padding:20px 22px;background:#F9FAFC;border-left:3px solid #203B75;}
+.medinfo_article_sub h3 {margin:0 0 10px;font-size:18px;font-weight:700;color:#203B75;line-height:1.4;}
+.medinfo_article_sub p:last-child {margin-bottom:0;}
+.medinfo_article_sub .medinfo_bullet {margin-top:10px;}
+.medinfo_related_box {margin-top:42px;padding:24px 26px;background:#F7F8FA;border:1px solid #E2E6EE;border-radius:6px;}
+.medinfo_related_box h2 {margin:0 0 12px;font-size:18px;font-weight:700;color:#15191E;}
+.medinfo_article_footer_nav {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:32px;padding-top:24px;border-top:1px solid #DCE1EA;}
 
 /* 퀵메뉴 여백 확보 (중형 화면 601px~1360px) */
 @media only screen and (min-width:601px) and (max-width:1360px) {
@@ -135,8 +178,8 @@
 /* 태블릿 (1024px 이하) */
 @media only screen and (max-width:1024px) {
 .medinfo_facts {grid-template-columns:repeat(2,minmax(0,1fr));}
-.medinfo_intro_grid,.medinfo_doctor_grid,.medinfo_equip_grid,.medinfo_two_col {grid-template-columns:1fr;}
-.medinfo_dept_grid,.medinfo_col_grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+.medinfo_intro_grid,.medinfo_doctor_grid,.medinfo_equip_grid,.medinfo_two_col,.medinfo_media_grid {grid-template-columns:1fr;}
+.medinfo_dept_grid,.medinfo_col_preview_grid {grid-template-columns:1fr;}
 .medinfo_step_grid {grid-template-columns:repeat(2,minmax(0,1fr));}
 .medinfo_flow_list {grid-template-columns:repeat(2,minmax(0,1fr));}
 }
@@ -156,9 +199,14 @@
 .medinfo_sec_head {flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:24px;}
 .medinfo_sec_head h2 {font-size:22px;}
 .medinfo_dl {grid-template-columns:105px 1fr;}
-.medinfo_career_list,.medinfo_dept_grid,.medinfo_step_grid,.medinfo_col_grid,.medinfo_flow_list {grid-template-columns:1fr;}
+.medinfo_career_list,.medinfo_dept_grid,.medinfo_step_grid,.medinfo_flow_list {grid-template-columns:1fr;}
 .medinfo_equip_card {grid-template-columns:1fr;}
 .medinfo_equip_thumb {height:180px;}
 .medinfo_faq_item summary {padding:16px 42px 16px 16px;font-size:15px;}
 .medinfo_faq_ans {padding:16px;}
+.medinfo_col_archive_link {grid-template-columns:1fr;gap:8px;padding:20px 4px;}
+.medinfo_col_archive_date {text-align:left;}
+.medinfo_article_header h1 {font-size:25px;}
+.medinfo_article_sec h2 {font-size:20px;}
+.medinfo_article_footer_nav {flex-direction:column;align-items:stretch;}
 }

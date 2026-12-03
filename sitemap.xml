@@ -1,19 +1,53 @@
 <?php
 header("Content-Type: application/xml; charset=utf-8");
-?>
+require_once __DIR__ . "/medical-info/columns/repository.php";
 
-<?xml version="1.0" encoding="UTF-8"?>
+$sitemap_base_url = "http://livelivedental.com";
+if (file_exists(__DIR__ . "/lib/db_conn.php")) {
+    @include_once __DIR__ . "/lib/db_conn.php";
+    if (isset($conn) && $conn) {
+        $kw_res = @mysqli_query($conn, "SELECT key_ch2 FROM keyword LIMIT 1");
+        if ($kw_res) {
+            $kw_row = @mysqli_fetch_array($kw_res);
+            if (!empty($kw_row['key_ch2'])) {
+                $sitemap_base_url = rtrim($kw_row['key_ch2'], '/');
+            }
+        }
+    }
+}
+
+$published_columns = medinfo_get_published_columns();
+$today = date('Y-m-d');
+echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>http://livelivedental.com/</loc>
-        <lastmod><?php echo date('Y-m-d'); ?></lastmod>
+        <loc><?php echo htmlspecialchars($sitemap_base_url . "/", ENT_XML1, "UTF-8"); ?></loc>
+        <lastmod><?php echo $today; ?></lastmod>
         <changefreq>daily</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>http://livelivedental.com/medical-info/index.php</loc>
-        <lastmod><?php echo date('Y-m-d'); ?></lastmod>
+        <loc><?php echo htmlspecialchars($sitemap_base_url . "/medical-info/index.php", ENT_XML1, "UTF-8"); ?></loc>
+        <lastmod><?php echo $today; ?></lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
+    <url>
+        <loc><?php echo htmlspecialchars($sitemap_base_url . "/medical-info/columns/index.php", ENT_XML1, "UTF-8"); ?></loc>
+        <lastmod><?php echo $today; ?></lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.85</priority>
+    </url>
+<?php foreach ($published_columns as $col) {
+    $col_lastmod = !empty($col['updated_at']) ? $col['updated_at'] : (!empty($col['published_at']) ? $col['published_at'] : $today);
+    $col_url = $sitemap_base_url . "/medical-info/columns/view.php?id=" . (int)$col['id'];
+?>
+    <url>
+        <loc><?php echo htmlspecialchars($col_url, ENT_XML1, "UTF-8"); ?></loc>
+        <lastmod><?php echo htmlspecialchars($col_lastmod, ENT_XML1, "UTF-8"); ?></lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+<?php } ?>
 </urlset>

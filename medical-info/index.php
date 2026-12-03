@@ -1,6 +1,9 @@
 <?php
 include_once $_SERVER['DOCUMENT_ROOT'] . "/lib/db_conn.php";
 include_once $_SERVER['DOCUMENT_ROOT'] . "/lib/common.php";
+require_once __DIR__ . "/columns/repository.php";
+
+$recent_columns = medinfo_get_published_columns('', 4);
 
 $custom_page_title = "생생치과 진료정보 종합 안내 | 광주 상무지구 생생치과의원";
 $custom_meta_desc = "광주광역시 서구 상무지구 한자리 13년 생생치과의원 진료정보 종합 안내. 보건복지부 인증 통합치의학과 전문의 박현우 대표원장 진료, 임플란트·치아교정·심미치료·자연치아 보존 및 플라젠 신경치료, 3D CT·i700 구강스캐너·큐레이(Q-ray)·압력 제어 마취 보조 장비, 치아보험 청구 안내·일요일 진료 및 오시는 길.";
@@ -229,7 +232,8 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
                     <li><a href="#infection">07. 감염관리</a></li>
                     <li><a href="#faq">08. FAQ</a></li>
                     <li><a href="#location">09. 진료시간·위치</a></li>
-                    <li><a href="#columns">10. 칼럼·언론</a></li>
+                    <li><a href="#media">10. 언론·방송</a></li>
+                    <li><a href="#columns">11. 전문칼럼</a></li>
                 </ul>
             </div>
         </nav>
@@ -781,35 +785,69 @@ include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";
             </div>
         </section>
 
-        <!-- 10. 전문칼럼 및 언론·방송 안내 -->
-        <section id="columns" class="medinfo_sec medinfo_sec_alt">
+        <!-- 10. 언론·방송 -->
+        <section id="media" class="medinfo_sec medinfo_sec_alt">
             <div class="medinfo_inner">
                 <div class="medinfo_sec_head">
                     <div>
                         <span class="medinfo_sec_num">SECTION 10</span>
-                        <h2>전문칼럼 및 언론 · 방송 안내</h2>
-                        <p class="medinfo_sec_sub">박현우 대표원장의 언론 기고 칼럼과 방송 출연 기록이며, 구강질환 전문칼럼을 순차적으로 확장할 예정입니다.</p>
+                        <h2>언론·방송</h2>
+                        <p class="medinfo_sec_sub">박현우 대표원장의 실제 언론 기고 기사 및 라디오 방송 출연 출처를 확인하실 수 있습니다.</p>
                     </div>
-                    <a href="/board/event/list.php" class="medinfo_more_link">기존 구강건강정보 보기 →</a>
                 </div>
 
-                <div class="medinfo_col_grid">
-                    <article class="medinfo_col_card is_published">
-                        <span class="medinfo_col_tag is_accent">언론 기고 · 아시아경제 (2025.07.03)</span>
-                        <h3>[기고] 디지털기기 활용 임플란트 시술 어디까지 아시나요</h3>
-                        <p>박현우 광주 생생치과 대표원장이 아시아경제 기고를 통해 3D CT와 디지털 기기가 임플란트 진단부터 보철 완성까지 활용되는 임상 과정을 소개했습니다.</p>
+                <div class="medinfo_media_grid">
+                    <article class="medinfo_media_card">
+                        <div>
+                            <span class="medinfo_col_tag is_accent">언론 기고 · 아시아경제 (2025.07.03)</span>
+                            <h3>[기고] 디지털기기 활용 임플란트 시술 어디까지 아시나요</h3>
+                            <p>박현우 광주 생생치과 대표원장이 아시아경제 기고를 통해 3D CT 등 디지털 기기가 임플란트 진단부터 보철 과정까지 활용되는 흐름을 소개했습니다.</p>
+                        </div>
+                        <a href="https://view.asiae.co.kr/article/2025070315304082367" target="_blank" rel="noopener noreferrer" class="medinfo_ext_link">아시아경제 기사 원문 보기 →</a>
                     </article>
-                    <article class="medinfo_col_card is_published">
-                        <span class="medinfo_col_tag is_accent">방송 출연 · 광주 TVN 교통방송</span>
-                        <h3>광주 TVN 교통방송 ‘명사초청’ 프로그램 출연</h3>
-                        <p>박현우 대표원장이 광주 TVN 교통방송 ‘명사초청’ 프로그램에 출연해 지역민을 위한 구강 건강 관리와 치과 진료 이야기를 전했습니다.</p>
-                    </article>
-                    <article class="medinfo_col_card">
-                        <span class="medinfo_col_tag">게시 예정 · 보존·교정·감염</span>
-                        <h3>자연치아 보존·교정·감염관리 원장님 칼럼 확장 예정</h3>
-                        <p>신경치료 시기, 교정 장치 선택 기준, 멸균 관리 등 환자분들이 자주 궁금해하시는 치과 건강 정보를 순차 추가할 예정입니다.</p>
+
+                    <article class="medinfo_media_card">
+                        <div>
+                            <span class="medinfo_col_tag is_accent">방송 출연 · TBN 전남광주교통방송</span>
+                            <h3>《tbn차차차》 명사의 내 노래를 부탁해 - 박현우 대표원장 출연</h3>
+                            <p>한국도로교통공단 TBN 전남광주교통방송 《tbn차차차》 ‘명사의 내 노래를 부탁해’ 코너에 광주서구치과의사회 총무이사·생생치과 박현우 대표원장이 출연한 방송입니다.</p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=ica85dSLlas" target="_blank" rel="noopener noreferrer" class="medinfo_ext_link">TBN 공식 유튜브 방송 보기 →</a>
                     </article>
                 </div>
+            </div>
+        </section>
+
+        <!-- 11. 생생치과 전문칼럼 -->
+        <section id="columns" class="medinfo_sec">
+            <div class="medinfo_inner">
+                <div class="medinfo_sec_head">
+                    <div>
+                        <span class="medinfo_sec_num">SECTION 11</span>
+                        <h2>생생치과 전문칼럼</h2>
+                        <p class="medinfo_sec_sub">치과 진료와 치료에 대한 궁금증을 풀어드립니다.</p>
+                    </div>
+                    <a href="/medical-info/columns/index.php" class="medinfo_more_link">전체보기 →</a>
+                </div>
+
+                <?php if (!empty($recent_columns)) { ?>
+                <div class="medinfo_col_preview_grid">
+                    <?php foreach ($recent_columns as $col) { ?>
+                    <article class="medinfo_col_preview_item">
+                        <a href="/medical-info/columns/view.php?id=<?php echo (int)$col['id']; ?>" class="medinfo_col_preview_link">
+                            <div class="medinfo_col_meta_row">
+                                <span class="medinfo_col_cat"><?php echo htmlspecialchars($col['category'], ENT_QUOTES, 'UTF-8'); ?></span>
+                                <time datetime="<?php echo htmlspecialchars($col['published_at'], ENT_QUOTES, 'UTF-8'); ?>" class="medinfo_col_date"><?php echo htmlspecialchars($col['published_at'], ENT_QUOTES, 'UTF-8'); ?></time>
+                            </div>
+                            <h3><?php echo htmlspecialchars($col['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
+                            <p><?php echo htmlspecialchars($col['summary'], ENT_QUOTES, 'UTF-8'); ?></p>
+                        </a>
+                    </article>
+                    <?php } ?>
+                </div>
+                <?php } else { ?>
+                <div class="medinfo_empty_box">등록된 전문칼럼이 아직 없습니다.</div>
+                <?php } ?>
             </div>
         </section>
     </main>
