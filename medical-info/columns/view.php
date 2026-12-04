@@ -6,16 +6,7 @@ require_once dirname(__FILE__) . "/repository.php";
 $col_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 $col = medinfo_get_published_column_by_id($col_id);
 
-$schema_base_url = "http://livelivedental.com";
-if (isset($conn) && $conn) {
-    $kw_res = mysqli_query($conn, "SELECT key_ch2 FROM keyword LIMIT 1");
-    if ($kw_res) {
-        $kw_row = mysqli_fetch_array($kw_res);
-        if (!empty($kw_row['key_ch2'])) {
-            $schema_base_url = rtrim($kw_row['key_ch2'], '/');
-        }
-    }
-}
+$schema_base_url = medinfo_get_site_base_url(isset($conn) ? $conn : null);
 
 $custom_extra_css = array("/css/medical-info.css");
 

@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /cheditor5/
+Disallow: /smarteditor2/
 
-Sitemap: http://livelivedental.com/sitemap.xml
+User-agent: Yeti
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://livelivedental.com/sitemap.xml

@@ -21,16 +21,7 @@ $custom_canonical_path = "/medical-info/columns/index.php";
 $custom_og_type = "website";
 $custom_extra_css = array("/css/medical-info.css");
 
-$schema_base_url = "http://livelivedental.com";
-if (isset($conn) && $conn) {
-    $kw_res = mysqli_query($conn, "SELECT key_ch2 FROM keyword LIMIT 1");
-    if ($kw_res) {
-        $kw_row = mysqli_fetch_array($kw_res);
-        if (!empty($kw_row['key_ch2'])) {
-            $schema_base_url = rtrim($kw_row['key_ch2'], '/');
-        }
-    }
-}
+$schema_base_url = medinfo_get_site_base_url(isset($conn) ? $conn : null);
 $list_full_url = $schema_base_url . "/medical-info/columns/index.php";
 
 $item_list_elements = array();

@@ -12,17 +12,7 @@ $custom_canonical_path = "/medical-info/index.php";
 $custom_og_type = "article";
 $custom_extra_css = array("/css/medical-info.css");
 
-// 운영 도메인 조회 (DB 설정값과 sitemap.xml 일관성 유지)
-$schema_base_url = "http://livelivedental.com";
-if (isset($conn) && $conn) {
-    $kw_res = mysqli_query($conn, "SELECT key_ch2 FROM keyword LIMIT 1");
-    if ($kw_res) {
-        $kw_row = mysqli_fetch_array($kw_res);
-        if (!empty($kw_row['key_ch2'])) {
-            $schema_base_url = rtrim($kw_row['key_ch2'], '/');
-        }
-    }
-}
+$schema_base_url = medinfo_get_site_base_url(isset($conn) ? $conn : null);
 $page_full_url = $schema_base_url . "/medical-info/index.php";
 
 $faq_items = array(

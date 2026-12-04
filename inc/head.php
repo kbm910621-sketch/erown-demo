@@ -42,10 +42,13 @@ $key_img = $row['key_ch3'];
 $key_word = $row['key_ch4'];
 $key_desc = $row['key_ch5'];
 
-$site_base_url = !empty($key_url) ? rtrim($key_url, '/') : 'http://livelivedental.com';
+$site_base_url = !empty($key_url) ? rtrim($key_url, '/') : 'https://livelivedental.com';
+if ($site_base_url === 'http://livelivedental.com' || $site_base_url === 'http://www.livelivedental.com') {
+    $site_base_url = str_replace('http://', 'https://', $site_base_url);
+}
 $head_title = !empty($custom_page_title) ? $custom_page_title : $page_title;
 $head_keywords = !empty($custom_meta_keywords) ? $custom_meta_keywords : $key_word;
-$head_canonical = !empty($custom_canonical_url) ? $custom_canonical_url : (!empty($custom_canonical_path) ? $site_base_url . $custom_canonical_path : $key_url);
+$head_canonical = !empty($custom_canonical_url) ? $custom_canonical_url : (!empty($custom_canonical_path) ? $site_base_url . $custom_canonical_path : $site_base_url . '/');
 $head_desc = !empty($custom_meta_desc) ? $custom_meta_desc : $key_desc;
 $head_og_type = !empty($custom_og_type) ? $custom_og_type : 'website';
 $head_og_title = !empty($custom_og_title) ? $custom_og_title : (!empty($custom_page_title) ? $custom_page_title : $key_title);

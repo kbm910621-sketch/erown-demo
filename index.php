@@ -1,7 +1,122 @@
-<?include_once $_SERVER['DOCUMENT_ROOT'] . "/lib/db_conn.php";?>
-<?include_once $_SERVER['DOCUMENT_ROOT'] . "/lib/common.php";?>
+<?php include_once $_SERVER['DOCUMENT_ROOT'] . "/lib/db_conn.php"; ?>
+<?php include_once $_SERVER['DOCUMENT_ROOT'] . "/lib/common.php"; ?>
+<?php
+require_once dirname(__FILE__) . "/medical-info/columns/repository.php";
 
-<?include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php";?>
+$main_base_url = medinfo_get_site_base_url(isset($conn) ? $conn : null);
+$custom_canonical_path = "/";
+$custom_meta_desc = "전남광주통합특별시 서구 상무지구 한자리 13년 생생치과의원. 보건복지부 인증 통합치의학과 전문의 박현우 대표원장 직접 진료, 임플란트·치아교정·심미치료·자연치아 보존 및 플라젠 신경치료, 3D CT·i700 구강스캐너·일요일 진료 안내.";
+
+$main_structured_data = array(
+    "@context" => "https://schema.org",
+    "@graph" => array(
+        array(
+            "@type" => "Dentist",
+            "@id" => $main_base_url . "/#dentist",
+            "name" => "생생치과의원",
+            "description" => $custom_meta_desc,
+            "url" => $main_base_url . "/",
+            "telephone" => "+82-62-382-0275",
+            "image" => array(
+                $main_base_url . "/images/schema_2.png",
+                $main_base_url . "/images/schema_3.png",
+                $main_base_url . "/images/schema_4.png",
+                $main_base_url . "/images/schema_1.png",
+                $main_base_url . "/images/schema_5.png"
+            ),
+            "address" => array(
+                "@type" => "PostalAddress",
+                "addressCountry" => "KR",
+                "addressRegion" => "전남광주통합특별시",
+                "addressLocality" => "서구",
+                "streetAddress" => "상무중앙로 7, 4층 401호"
+            ),
+            "geo" => array(
+                "@type" => "GeoCoordinates",
+                "latitude" => 35.1474753,
+                "longitude" => 126.8479959
+            ),
+            "openingHoursSpecification" => array(
+                array(
+                    "@type" => "OpeningHoursSpecification",
+                    "dayOfWeek" => array("Monday", "Tuesday", "Wednesday", "Thursday", "Friday"),
+                    "opens" => "09:00",
+                    "closes" => "18:00"
+                ),
+                array(
+                    "@type" => "OpeningHoursSpecification",
+                    "dayOfWeek" => "Saturday",
+                    "opens" => "09:00",
+                    "closes" => "13:00"
+                ),
+                array(
+                    "@type" => "OpeningHoursSpecification",
+                    "dayOfWeek" => "Sunday",
+                    "opens" => "10:00",
+                    "closes" => "13:00"
+                )
+            ),
+            "founder" => array(
+                "@type" => "Person",
+                "name" => "박현우",
+                "jobTitle" => "대표원장 · 보건복지부 인증 통합치의학과 전문의"
+            ),
+            "sameAs" => array(
+                "https://blog.naver.com/nodie007",
+                "https://www.instagram.com/livelive0275",
+                "https://naver.me/59v3NWES"
+            )
+        ),
+        array(
+            "@type" => "ItemList",
+            "itemListElement" => array(
+                array(
+                    "@type" => "ListItem",
+                    "position" => 1,
+                    "name" => "통합치의학과 전문의",
+                    "description" => "보건복지부 인증 통합치의학과 전문의 박현우 대표원장 직접 상담·진료",
+                    "image" => $main_base_url . "/images/schema_2.png",
+                    "url" => $main_base_url . "/contents/a_type/a_1.php"
+                ),
+                array(
+                    "@type" => "ListItem",
+                    "position" => 2,
+                    "name" => "플라젠 신경치료",
+                    "description" => "PLAZEN 3D RCT 보조 활용 정밀 근관치료 및 자연치아 보존",
+                    "image" => $main_base_url . "/images/schema_3.png",
+                    "url" => $main_base_url . "/contents/f_type/f_2.php"
+                ),
+                array(
+                    "@type" => "ListItem",
+                    "position" => 3,
+                    "name" => "임플란트 · 대표원장 직접진료",
+                    "description" => "3D CT 진단 및 1:1 예약제 기반 대표원장 책임 임플란트 진료",
+                    "image" => $main_base_url . "/images/schema_4.png",
+                    "url" => $main_base_url . "/contents/c_type/c_1.php"
+                ),
+                array(
+                    "@type" => "ListItem",
+                    "position" => 4,
+                    "name" => "3D 디지털 정밀진단",
+                    "description" => "3D 디지털 영상장비(CT)·i700 구강스캐너·큐레이(Q-ray) 정밀 진단",
+                    "image" => $main_base_url . "/images/schema_1.png",
+                    "url" => $main_base_url . "/contents/b_type/b_2.php"
+                ),
+                array(
+                    "@type" => "ListItem",
+                    "position" => 5,
+                    "name" => "일요일 진료 안내",
+                    "description" => "평일 내원이 어려운 분들을 위한 토·일요일 주말 진료 운영",
+                    "image" => $main_base_url . "/images/schema_5.png",
+                    "url" => $main_base_url . "/contents/a_type/a_2.php"
+                )
+            )
+        )
+    )
+);
+$custom_json_ld = medinfo_json_encode($main_structured_data);
+?>
+<?php include_once $_SERVER['DOCUMENT_ROOT'] . "/inc/head.php"; ?>
 
 <body>
 <?php

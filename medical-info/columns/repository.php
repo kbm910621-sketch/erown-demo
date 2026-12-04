@@ -190,16 +190,19 @@ function medinfo_xml_escape($str) {
 }
 
 /**
- * DB 설정 도메인 또는 기본 운영 도메인을 반환합니다.
+ * DB 설정 도메인 또는 기본 운영 도메인을 반환합니다 (https://livelivedental.com 정규화).
  */
 function medinfo_get_site_base_url($conn = null) {
-    $base_url = "http://livelivedental.com";
+    $base_url = "https://livelivedental.com";
     if ($conn) {
         $kw_res = @mysqli_query($conn, "SELECT key_ch2 FROM keyword LIMIT 1");
         if ($kw_res) {
             $kw_row = @mysqli_fetch_array($kw_res);
             if (!empty($kw_row['key_ch2'])) {
                 $base_url = rtrim($kw_row['key_ch2'], '/');
+                if ($base_url === "http://livelivedental.com" || $base_url === "http://www.livelivedental.com") {
+                    $base_url = str_replace("http://", "https://", $base_url);
+                }
             }
         }
     }
@@ -319,7 +322,7 @@ function medinfo_build_rss_xml($base_url) {
 /**
  * 추후 관리자 기능에서 글 저장 시 정적 sitemap.xml / rss.xml 파일을 동기화할 때 호출하는 헬퍼입니다.
  */
-function medinfo_sync_static_feeds($base_url = "http://livelivedental.com") {
+function medinfo_sync_static_feeds($base_url = "https://livelivedental.com") {
     $root = dirname(dirname(dirname(__FILE__)));
     $smap_ok = @file_put_contents($root . "/sitemap.xml", medinfo_build_sitemap_xml($base_url));
     $rss_ok = @file_put_contents($root . "/rss.xml", medinfo_build_rss_xml($base_url));
